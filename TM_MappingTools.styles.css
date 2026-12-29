@@ -681,6 +681,168 @@ main[b-yrpmrvqeod] {
         grid-template-columns: 1fr;
     }
 }
+/* /Pages/Items/ItemArchetypeEditor.razor.rz.scp.css */
+.archetype-filter[b-ion0rj83dq] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.archetype-filter .form-select[b-ion0rj83dq] {
+    flex: 0 0 9rem;
+}
+
+.archetype-filter .form-control[b-ion0rj83dq] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.archetype-grid[b-ion0rj83dq] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: 0.4rem;
+    max-height: 28rem;
+    margin-top: 0.6rem;
+    padding: 0.4rem;
+    overflow-y: auto;
+    border: 1px solid var(--tm-border);
+    border-radius: var(--tm-radius-sm);
+    background: var(--tm-surface-soft);
+}
+
+.archetype-tile[b-ion0rj83dq] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--tm-radius-sm);
+    background: none;
+    color: var(--tm-text);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 7rem;
+}
+
+.archetype-tile:hover[b-ion0rj83dq] {
+    border-color: var(--tm-border);
+    background: var(--tm-surface);
+}
+
+.archetype-tile-selected[b-ion0rj83dq],
+.archetype-tile-selected:hover[b-ion0rj83dq] {
+    border-color: var(--tm-accent);
+    background: var(--tm-accent-soft);
+}
+
+.archetype-icon[b-ion0rj83dq] {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+}
+
+.archetype-name[b-ion0rj83dq] {
+    max-width: 100%;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.archetype-info dd[b-ion0rj83dq] {
+    margin-bottom: 0.4rem;
+    overflow-wrap: anywhere;
+}
+/* /Pages/Items/ItemSetMaterialReplacer.razor.rz.scp.css */
+.set-group-bar[b-i3hu47wzhh],
+.set-variant-header[b-i3hu47wzhh] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.set-configuration[b-i3hu47wzhh] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* the file input itself is hidden */
+.set-configuration[b-i3hu47wzhh]  input:focus-visible + label {
+    outline: 2px solid var(--tm-accent);
+    outline-offset: 2px;
+}
+
+.set-unused summary[b-i3hu47wzhh] {
+    margin: 0.5rem 0;
+    cursor: pointer;
+}
+
+.set-group-bar[b-i3hu47wzhh] {
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.set-outputs[b-i3hu47wzhh] {
+    margin: 0;
+    padding-left: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.set-variant[b-i3hu47wzhh] {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--tm-border);
+    border-radius: var(--tm-radius-sm);
+    background: var(--tm-surface-soft);
+}
+
+.set-variant-header .form-control[b-i3hu47wzhh] {
+    max-width: 18rem;
+    font-weight: 600;
+}
+
+.set-heading[b-i3hu47wzhh] {
+    margin: 0.9rem 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.set-row[b-i3hu47wzhh] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 11rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.set-row-surface[b-i3hu47wzhh] {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+}
+
+.set-row-name[b-i3hu47wzhh] {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+}
+
+.set-source[b-i3hu47wzhh] {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+}
+
+.set-source .small[b-i3hu47wzhh] {
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .set-row:not(.set-row-name)[b-i3hu47wzhh] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .set-row-head[b-i3hu47wzhh] {
+        display: none;
+    }
+}
 /* /Pages/MeshPreviewPanel.razor.rz.scp.css */
 .mesh-preview-wrapper[b-t6g1p4ci08] {
     position: relative;
@@ -1643,6 +1805,18 @@ main[b-yrpmrvqeod] {
     .tool-operation-history-list[b-bh3ft5vkq7] {
         max-height: 140px;
     }
+}
+/* /Pages/ToolProgress.razor.rz.scp.css */
+.tool-progress[b-e0j27kt4zq] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem 0.75rem;
+}
+
+.tool-progress progress[b-e0j27kt4zq] {
+    flex: 1 1 auto;
+    accent-color: var(--tm-accent);
 }
 /* /Pages/TrackSelector.razor.rz.scp.css */
 .track-selector[b-t1lspnckn9] {
