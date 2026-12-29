@@ -132,6 +132,13 @@ public class ToolRegistryService
             Title: "Item Attachment Editor",
             Description: "Edit the attachment locations and definitions of an item.",
             SourceAliases: new[] { "item attachment editor", "attachment editor", "attachments" }),
+        new(
+            Category: "Item",
+            Href: "item-archetype-editor",
+            IconClass: "bi-boxes",
+            Title: "Item Archetype Editor",
+            Description: "Turn an item into a vanilla item while keeping its own name, icon and placement.",
+            SourceAliases: new[] { "item archetype editor", "vanilla archetype", "archetype" }),
     };
 
     public string GetIconForSource(string? source)

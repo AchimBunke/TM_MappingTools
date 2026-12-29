@@ -298,11 +298,11 @@
                     parsedItems[entry.File] = item;
                 }
 
-                var tags = new Dictionary<string, string>();
+                var tags = new List<KeyValuePair<string, string>>();
                 foreach (var tag in entry.Tags)
                 {
                     if (!string.IsNullOrWhiteSpace(tag.Key))
-                        tags[tag.Key.Trim()] = tag.Value;
+                        tags.Add(new(tag.Key.Trim(), tag.Value));
                 }
                 inputs.Add(new ItemVariantInput(item, tags, entry.HiddenInManualCycle));
             }

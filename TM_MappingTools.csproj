@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalLibrary)' != 'true'">
-    <PackageReference Include="TM_CSharpMapping" Version="0.4.1-alpha.27" />
+    <PackageReference Include="TM_CSharpMapping" Version="0.4.1-alpha.43" />
   </ItemGroup>
 
 
@@ -36,6 +36,11 @@
     <Folder Include="Services\" />
     <Folder Include="Utils\" />
   </ItemGroup>
+
+<ItemGroup>
+  <!-- standalone scripts, not part of the app -->
+  <Compile Remove="tools\**" />
+</ItemGroup>
 
 <ItemGroup>
   <Content Update="wwwroot\Assets\TM_TriggerItemVariantCreator.exe">

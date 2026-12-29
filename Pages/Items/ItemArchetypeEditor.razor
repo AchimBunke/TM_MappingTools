@@ -1,0 +1,246 @@
+@page "/item-archetype-editor"
+@inherits TM_MappingTools.Pages.SessionStorageComponentBase
+@implements IDisposable
+@using GBX.NET
+@using GBX.NET.Engines.GameData
+@using TM_MappingTools.Services
+
+@inject VanillaItemCatalog Catalog
+@inject ToolMessageService ToolMessageService
+
+<PageTitle>Item Archetype Editor</PageTitle>
+
+<ToolPageLayout IconClass="bi-boxes" Title="Item Archetype Editor"
+                Description="Turn an item into a vanilla item while keeping its own name, icon and placement."
+                HelpDescription="How archetypes work and what is kept from your item.">
+    <IORow>
+        <ToolIORow>
+            <InputContent>
+                <ToolCard Title="Base Item" Description="Load the .Item.Gbx that provides the name, icon, placement etc.">
+                    <FileLoader FileService="ItemFileService" NoFileMessage="No files loaded."
+                                DropHintMessage="Drop the base item here" Accept=".Item.Gbx"
+                                AllowMultiple="false" MessageSource="@ToolName" />
+                </ToolCard>
+            </InputContent>
+            <ExportContent>
+                <ToolCard Title="Export" Class="tool-export-panel" BodyClass="tool-export-panel-body" Description="Export the item with the archetype.">
+                    <ExportPanel EmptyMessage="Run Execute to generate export content." Items="_exportItems" />
+                </ToolCard>
+            </ExportContent>
+        </ToolIORow>
+    </IORow>
+
+    <Sidebar>
+        <ToolCard Title="Base Item" BodyClass="small">
+            @if (ItemFileService.Item is { } item)
+            {
+                <dl class="mb-0 archetype-info">
+                    <dt>Name</dt>
+                    <dd>@item.Name</dd>
+                    <dt>Collection</dt>
+                    <dd>@item.Ident.Collection</dd>
+                    <dt>Waypoint</dt>
+                    <dd>@item.WaypointType</dd>
+                    <dt>Entity Model</dt>
+                    <dd>@((item.EntityModelEdition ?? item.EntityModel)?.GetType().Name ?? "None")</dd>
+                    <dt>Current Archetype</dt>
+                    <dd>@(string.IsNullOrEmpty(item.ArchetypeRef) ? "None" : item.ArchetypeRef)</dd>
+                </dl>
+            }
+            else
+            {
+                <span class="text-muted">No item loaded.</span>
+            }
+        </ToolCard>
+    </Sidebar>
+
+    <Main>
+        <ToolCard Title="Actions">
+            <ExecuteAction Execute="ExecuteToolAsync" UseSelectedTracks="false" MessageSource="@ToolName"
+                           ExecutionTargetOverwrite="@ExecutionTarget" Tooltip="Write the archetype into the loaded item."
+                           CanExecute="CanExecuteTool" ValidationIssues="ValidationIssues" />
+        </ToolCard>
+
+        <ToolCard Title="Archetype" Description="Select the vanilla item your item should load as.">
+            <div class="archetype-filter">
+                <select class="form-select form-select-sm" aria-label="Environment" @bind="_environment">
+                    @foreach (var environment in Catalog.Environments)
+                    {
+                        <option value="@environment">@environment</option>
+                    }
+                </select>
+                <input class="form-control form-control-sm" type="search" placeholder="Search items, e.g. screen 2x1"
+                       aria-label="Search vanilla items" @bind="_search" @bind:event="oninput" />
+                <span class="text-muted small text-nowrap">@FilteredItems.Count items</span>
+            </div>
+
+            @if (_loadError is not null)
+            {
+                <p class="text-danger small mt-2 mb-0">Could not load the vanilla item list: @_loadError</p>
+            }
+            else if (Catalog.Items.Count == 0)
+            {
+                <p class="text-muted small mt-2 mb-0">Loading vanilla items...</p>
+            }
+            else
+            {
+                <div class="archetype-grid">
+                    @foreach (var vanillaItem in FilteredItems)
+                    {
+                        var path = vanillaItem.Path;
+                        <button type="button" @key="path" title="@path" aria-pressed="@(path == ArchetypePath ? "true" : "false")"
+                                class="archetype-tile @(path == ArchetypePath ? "archetype-tile-selected" : null)"
+                                @onclick="() => _archetypePath = path">
+                            <span class="archetype-icon" style="@IconStyle(vanillaItem)" aria-hidden="true"></span>
+                            <span class="archetype-name">@vanillaItem.Name</span>
+                        </button>
+                    }
+                </div>
+            }
+
+            <label class="form-label small mt-3 mb-1" for="archetype-path">Archetype path (relative to GameData)</label>
+            <input id="archetype-path" class="form-control form-control-sm" placeholder="Stadium\Items\Screen2x1.Item.Gbx"
+                   @bind="_archetypePath" @bind:event="oninput" />
+        </ToolCard>
+
+        <ToolCard Title="Entity Model" Description="The game uses the entity model of the archetype, so your own is not needed.">
+            <select class="form-select form-select-sm" aria-label="Entity model handling" @bind="_entityModelHandling">
+                <option value="@EntityModelHandling.Dummy">Replace with a small dummy (recommended)</option>
+                <option value="@EntityModelHandling.Remove">Remove completely (smallest file)</option>
+                <option value="@EntityModelHandling.Keep">Keep</option>
+            </select>
+        </ToolCard>
+    </Main>
+
+    <HelpContent>
+        <h3>What happens when you click Execute</h3>
+        <p>The path of the selected vanilla item is written into your item as its <strong>archetype</strong>. When the game loads your item it takes the entity model (mesh, collision, triggers, lights, ...) from the vanilla item.</p>
+        <h3>What is kept from your item</h3>
+        <p>Everything besides the entity model stays in the file as it was: name, author, icon, placement parameters, waypoint type and skin settings.</p>
+        <h3>Entity Model</h3>
+        <ul>
+            <li><p><strong>Replace with a small dummy</strong>: a simple cube replaces your entity model, so the file gets small. If you see a cube in game, the archetype was not found.</p></li>
+            <li><p><strong>Remove completely</strong>: writes no entity model at all, which gives the smallest file. If the archetype is not found, there is nothing to show in its place.</p></li>
+            <li><p><strong>Keep</strong>: leaves your entity model in the file, the game still ignores it.</p></li>
+        </ul>
+        <h3>Skins</h3>
+        <p>The skin menu is defined by your item and not by the archetype. A vanilla screen used as archetype is only skinnable if your base item has skin settings itself.</p>
+        <h3>Environments</h3>
+        <p>RedIsland, GreenCoast, BlueBay and WhiteShore have their own vegetation and their own copies of most Stadium items. You can use items of every environment as archetype, no matter on which map you place your item.</p>
+        <h3>Archetype Path</h3>
+        <p>Usually filled by selecting an item. You can also enter the path of an item that is missing in the list.</p>
+    </HelpContent>
+</ToolPageLayout>
+
+@code {
+    private const string ToolName = "Item Archetype Editor";
+
+    [SessionStored] private ItemFileService ItemFileService = default!;
+    [SessionStored] private IReadOnlyList<ExportableItem>? _exportItems;
+    [SessionStored] private string? _archetypePath;
+    [SessionStored] private string? _environment;
+    [SessionStored] private string? _search;
+    [SessionStored] private EntityModelHandling _entityModelHandling;
+
+    private string? _loadError;
+
+    private string ArchetypePath => ItemArchetypeAccess.NormalizePath(_archetypePath ?? "");
+
+    private string ExecutionTarget => ArchetypePath.Length == 0 ? "Select a vanilla item" : $"Use {ArchetypePath}";
+
+    private IReadOnlyList<VanillaItem> FilteredItems
+    {
+        get
+        {
+            var words = (_search ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return Catalog.Items
+                .Where(i => i.Environment == _environment && words.All(w => i.Name.Contains(w, StringComparison.OrdinalIgnoreCase)))
+                .ToArray();
+        }
+    }
+
+    private IReadOnlyList<ValidationIssue> ValidationIssues
+    {
+        get
+        {
+            var issues = new List<ValidationIssue>();
+            var path = ArchetypePath;
+            if (path.Length > 0 && !path.EndsWith(".Item.Gbx", StringComparison.OrdinalIgnoreCase))
+                issues.Add(new(ValidationSeverity.Error, "The archetype path has to end with .Item.Gbx."));
+
+            var archetype = Catalog.Items.FirstOrDefault(i => i.Path.Equals(path, StringComparison.OrdinalIgnoreCase));
+            if (archetype is null || ItemFileService.Item is not { } item)
+                return issues;
+
+            if (archetype.Waypoint != item.WaypointType.ToString())
+                issues.Add(new(ValidationSeverity.Warning,
+                    $"Waypoint types differ (base item: {item.WaypointType}, {archetype.Name}: {archetype.Waypoint}). The base item's type is kept, check it in game."));
+            return issues;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        ItemFileService.FileChanged += OnFileChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        // not in OnInitializedAsync, there are no assets to fetch while prerendering
+        try
+        {
+            await Catalog.LoadAsync();
+            _environment ??= Catalog.Environments.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            _loadError = ex.Message;
+            ToolMessageService.AddException(ex, source: ToolName);
+        }
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        ItemFileService.FileChanged -= OnFileChanged;
+    }
+
+    private void OnFileChanged()
+    {
+        _exportItems = null;
+
+        InvokeAsync(StateHasChanged);
+    }
+
+    private static string IconStyle(VanillaItem item)
+    {
+        if (item.IconIndex < 0)
+            return "";
+        const int size = 64;
+        var x = item.IconIndex % VanillaItemCatalog.IconColumns * size;
+        var y = item.IconIndex / VanillaItemCatalog.IconColumns * size;
+        return $"background-image:url('{VanillaItemCatalog.IconAtlasUrl}');background-position:-{x}px -{y}px";
+    }
+
+    private bool CanExecuteTool() => ItemFileService.Item is not null && ArchetypePath.Length > 0;
+
+    private Task<ExecuteActionResult> ExecuteToolAsync()
+    {
+        // work on a copy, so the entity model is still there when executing again with other settings
+        using var source = ItemFileService.GetDownloadStream();
+        var item = Gbx.Parse<CGameItemModel>(source).Node;
+        ItemArchetypeAccess.SetArchetype(item, ArchetypePath, _entityModelHandling);
+
+        using var output = new MemoryStream();
+        item.Save(output, new GbxWriteSettings { CloseStream = false });
+        var bytes = output.ToArray();
+
+        _exportItems = [new ExportableItem { FileName = ItemFileService.FileName, GetBytes = () => bytes }];
+        StateHasChanged();
+        return Task.FromResult(new ExecuteActionResult(ExecuteActionResultStatus.Success, $"Archetype set to {ArchetypePath}."));
+    }
+}

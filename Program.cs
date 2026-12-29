@@ -51,4 +51,5 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(baseAddress) });
 
     services.AddScoped<SessionStorage>();
+    services.AddScoped<VanillaItemCatalog>();
 }
