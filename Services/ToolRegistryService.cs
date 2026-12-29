@@ -139,6 +139,13 @@ public class ToolRegistryService
             Title: "Item Archetype Editor",
             Description: "Turn an item into a vanilla item while keeping its own name, icon and placement.",
             SourceAliases: new[] { "item archetype editor", "vanilla archetype", "archetype" }),
+        new(
+            Category: "Item",
+            Href: "item-set-material-replacer",
+            IconClass: "bi-palette2",
+            Title: "Item Set Material Replacer",
+            Description: "Replace materials, collision physics and names in a whole folder of items, for several sets at once.",
+            SourceAliases: new[] { "item set material replacer", "item set", "material replacer" }),
     };
 
     public string GetIconForSource(string? source)

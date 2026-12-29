@@ -1,0 +1,11 @@
+.tool-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem 0.75rem;
+}
+
+.tool-progress progress {
+    flex: 1 1 auto;
+    accent-color: var(--tm-accent);
+}

@@ -1,0 +1,667 @@
+BlueBay\Media\Material\CliffPxz	Rock		Lightmap		
+BlueBay\Media\Material\HillPxz	Grass		Lightmap		
+BlueBay\Media\Material\Land	Grass		Lightmap		
+BlueBay\Media\Material\RocksTop	Rock		Lightmap		
+BlueBay\Media\Material\Sand	DirtRoad		Lightmap		
+BlueBay\Media\Material\SeaFloor	Sand		Lightmap		
+BlueBay\Media\Material\TransitionRocks	Rock		TextureAndLightmap		32
+BlueBay\Media\Material\TransitionRocksToCliffPxz	Rock		TextureAndLightmap		
+BlueBay\Media\Material\TransitionRocksToLand	Rock		TextureAndLightmap		
+BlueBay\Media\Material\TransitionRocksToRocksTop	Rock		TextureAndLightmap		
+BlueBay\Media\Material\TransitionRocksToSand	Rock		TextureAndLightmap		
+BlueBay\Media\Material\TransitionRocksToSeaFloor	Rock		TextureAndLightmap		
+BlueBay\Media\Material\TransitionToCliffPxz	Grass		TextureAndLightmap		
+BlueBay\Media\Material\TransitionToLand	Grass		TextureAndLightmap		
+BlueBay\Media\Material\TransitionToSand	DirtRoad		TextureAndLightmap		
+BlueBay\Media\Material\TransitionToSeaFloor	Sand		TextureAndLightmap		
+BlueBay\Media\Material\WarpSand	Sand				
+BlueBay\Media\Material\Water	Water				
+BlueBay\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1D	NotCollidable		Texture	color	
+BlueBay\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1NoColorizeD	NotCollidable		Texture	color	
+BlueBay\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1D	NotCollidable		Texture	color	
+BlueBay\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1NoColorizeD	NotCollidable		Texture	color	
+BlueBay\Media\Modifier\StadiumOnTerrain\Deco	Grass		Lightmap		
+BlueBay\Media\Modifier\StadiumOnTerrain\DecoHill	Grass		TextureAndLightmap	color	32
+BlueBay\Media\Modifier\StadiumOnTerrain\DecoHill2	Grass		TextureAndLightmap	color	32
+BlueBay\Media\Modifier\StadiumOnTerrain\RoadVistaToDeco	Grass		TextureAndLightmap	color	32
+BlueBay\Media\Modifier\StadiumOnTerrain\StructureInWorld	Concrete		TextureAndLightmap		8
+BlueBay\Media\Modifier\StadiumOnTerrain\TrackBordersInWorld	Rubber		TextureAndLightmap		2.62
+BlueBay\Media\Modifier\StadiumOnTerrain\TrackBordersOffInWorld	Rubber		TextureAndLightmap		2.62
+BlueBay\Media\Modifier\StadiumOnTerrain\TrackWallClipsInWorld	Concrete		TextureAndLightmap		8
+BlueBay\Media\Modifier\StadiumOnTerrain\TrackWallInWorld	Concrete		TextureAndLightmap		32
+Editors\MeshEditorMedia\Materials\Asphalt	Asphalt				
+Editors\MeshEditorMedia\Materials\Concrete	Concrete				
+Editors\MeshEditorMedia\Materials\Dirt	Dirt				
+Editors\MeshEditorMedia\Materials\DirtRoad	DirtRoad				
+Editors\MeshEditorMedia\Materials\Energy	Energy				
+Editors\MeshEditorMedia\Materials\Forest	Forest				
+Editors\MeshEditorMedia\Materials\Grass	Grass				
+Editors\MeshEditorMedia\Materials\Gravel	Gravel				
+Editors\MeshEditorMedia\Materials\Green	Green				
+Editors\MeshEditorMedia\Materials\Ice	Ice				
+Editors\MeshEditorMedia\Materials\Metal	Metal				
+Editors\MeshEditorMedia\Materials\MetalFence	MetalFence				
+Editors\MeshEditorMedia\Materials\MetalTrans	MetalTrans				
+Editors\MeshEditorMedia\Materials\NotCollidable	NotCollidable				
+Editors\MeshEditorMedia\Materials\Pavement	Pavement				
+Editors\MeshEditorMedia\Materials\PavementStair	PavementStair				
+Editors\MeshEditorMedia\Materials\Plastic	Plastic				
+Editors\MeshEditorMedia\Materials\PlayerOnly	PlayerOnly				
+Editors\MeshEditorMedia\Materials\ResonantMetal	ResonantMetal				
+Editors\MeshEditorMedia\Materials\RoadIce	RoadIce				
+Editors\MeshEditorMedia\Materials\RoadSynthetic	RoadSynthetic				
+Editors\MeshEditorMedia\Materials\Rock	Rock				
+Editors\MeshEditorMedia\Materials\Rubber	Rubber				
+Editors\MeshEditorMedia\Materials\RubberBand	RubberBand				
+Editors\MeshEditorMedia\Materials\Sand	Sand				
+Editors\MeshEditorMedia\Materials\SlidingRubber	SlidingRubber				
+Editors\MeshEditorMedia\Materials\SlidingWood	SlidingWood				
+Editors\MeshEditorMedia\Materials\Snow	Snow				
+Editors\MeshEditorMedia\Materials\Stone	Stone				
+Editors\MeshEditorMedia\Materials\Tech	Tech				
+Editors\MeshEditorMedia\Materials\TechArmor	TechArmor				
+Editors\MeshEditorMedia\Materials\TechArrow	TechArrow				
+Editors\MeshEditorMedia\Materials\TechGravityChange	TechGravityChange				
+Editors\MeshEditorMedia\Materials\TechGravityReset	TechGravityReset				
+Editors\MeshEditorMedia\Materials\TechGround	TechGround				
+Editors\MeshEditorMedia\Materials\TechHook	TechHook				
+Editors\MeshEditorMedia\Materials\TechHook2	TechHook2				
+Editors\MeshEditorMedia\Materials\TechLaser	TechLaser				
+Editors\MeshEditorMedia\Materials\TechMagnetic	TechMagnetic				
+Editors\MeshEditorMedia\Materials\TechMagneticAccel	TechMagneticAccel				
+Editors\MeshEditorMedia\Materials\TechNucleus	TechNucleus				
+Editors\MeshEditorMedia\Materials\TechSafe	TechSafe				
+Editors\MeshEditorMedia\Materials\TechSuperMagnetic	TechSuperMagnetic				
+Editors\MeshEditorMedia\Materials\TechTarget	TechTarget				
+Editors\MeshEditorMedia\Materials\TechTeleport	TechTeleport				
+Editors\MeshEditorMedia\Materials\TechWall	TechWall				
+Editors\MeshEditorMedia\Materials\Trunk	Trunk		Lightmap		
+Editors\MeshEditorMedia\Materials\WallJump	WallJump				
+Editors\MeshEditorMedia\Materials\Water	Water				
+Editors\MeshEditorMedia\Materials\WetAsphalt	WetAsphalt				
+Editors\MeshEditorMedia\Materials\WetDirtRoad	WetDirtRoad				
+Editors\MeshEditorMedia\Materials\WetGrass	WetGrass				
+Editors\MeshEditorMedia\Materials\WetPavement	WetPavement				
+Editors\MeshEditorMedia\Materials\Wheat	Wheat				
+Editors\MeshEditorMedia\Materials\Wood	Wood				
+GreenCoast\Media\Material\Cliff	Rock		Lightmap		
+GreenCoast\Media\Material\Cliff2	Rock		Lightmap		
+GreenCoast\Media\Material\Cliff3	Rock		Lightmap		
+GreenCoast\Media\Material\Cliff4	Rock		Lightmap		
+GreenCoast\Media\Material\CliffEndsPxz	Rock		Lightmap		
+GreenCoast\Media\Material\CliffTransition2ToCliff3	Rock		TextureAndLightmap		
+GreenCoast\Media\Material\CliffTransition2ToGrass	Grass		TextureAndLightmap		
+GreenCoast\Media\Material\CliffTransitionToCliff2	Grass		TextureAndLightmap		
+GreenCoast\Media\Material\CliffTransitionToGrass	Grass		TextureAndLightmap		
+GreenCoast\Media\Material\Grass	Grass		Lightmap		
+GreenCoast\Media\Material\GrassHill	Rock		Lightmap		
+GreenCoast\Media\Material\Lake	Grass		Lightmap		
+GreenCoast\Media\Material\LakeRocks	Stone		TextureAndLightmap		5.38
+GreenCoast\Media\Material\LakeShoreToGrass	Grass		TextureAndLightmap		
+GreenCoast\Media\Material\LakeShoreToLake	Sand		TextureAndLightmap		
+GreenCoast\Media\Material\TransitionForestToGrass	Grass		TextureAndLightmap		
+GreenCoast\Media\Material\TransitionForestToTrunkA	Grass		TextureAndLightmap		8
+GreenCoast\Media\Material\TreeBranch	NotCollidable		TextureAndLightmap		8.94
+GreenCoast\Media\Material\Trees2	NotCollidable				
+GreenCoast\Media\Material\TrunkA	Rock		Lightmap		
+GreenCoast\Media\Material\TrunkToGrass	Grass		TextureAndLightmap	color	32
+GreenCoast\Media\Material\WarpGround	DirtRoad				
+GreenCoast\Media\Material\Water	Water				
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1D	NotCollidable		Texture	color	
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1NoColorizeD	NotCollidable		Texture	color	
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1D	NotCollidable		Texture	color	
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1NoColorizeD	NotCollidable		Texture	color	
+GreenCoast\Media\Modifier\StadiumOnTerrain\Deco	Grass		Lightmap		
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecoHill	Grass		TextureAndLightmap	color	32
+GreenCoast\Media\Modifier\StadiumOnTerrain\DecoHill2	Grass		TextureAndLightmap	color	32
+GreenCoast\Media\Modifier\StadiumOnTerrain\RoadVistaToDeco	Grass		TextureAndLightmap	color	32
+GreenCoast\Media\Modifier\StadiumOnTerrain\StructureInWorld	Concrete		TextureAndLightmap		8
+GreenCoast\Media\Modifier\StadiumOnTerrain\TrackBordersInWorld	Rubber		TextureAndLightmap		2.62
+GreenCoast\Media\Modifier\StadiumOnTerrain\TrackBordersOffInWorld	Rubber		TextureAndLightmap		2.62
+GreenCoast\Media\Modifier\StadiumOnTerrain\TrackWallClipsInWorld	Concrete		TextureAndLightmap		8
+GreenCoast\Media\Modifier\StadiumOnTerrain\TrackWallInWorld	Concrete		TextureAndLightmap		32
+RedIsland\Media\Material\Cliff	Rock		Lightmap		
+RedIsland\Media\Material\Cliff2	Rock		Lightmap		
+RedIsland\Media\Material\Cliff3	Rock		Lightmap		
+RedIsland\Media\Material\Cliff4	Rock		Lightmap		
+RedIsland\Media\Material\CliffEnds	Rock		Lightmap		
+RedIsland\Media\Material\DetailsCliffToDirt	Sand		TextureAndLightmap		
+RedIsland\Media\Material\DetailsRocks2	Rock		TextureAndLightmap		8
+RedIsland\Media\Material\DetailsRocks3	Rock		TextureAndLightmap		4.7
+RedIsland\Media\Material\DetailsRocksToCliff2	Sand		TextureAndLightmap		
+RedIsland\Media\Material\DetailsRocksToDirt	Sand		TextureAndLightmap		
+RedIsland\Media\Material\DetailsToDirt	Sand		TextureAndLightmap		
+RedIsland\Media\Material\DetailsVegetationToDirt	Sand		TextureAndLightmap		
+RedIsland\Media\Material\Dirt	Sand		Lightmap		
+RedIsland\Media\Material\DirtRocky	Sand		Lightmap		
+RedIsland\Media\Material\LakeBottom	WetDirtRoad		Lightmap		
+RedIsland\Media\Material\RiverShoreToRiverSide	Sand		TextureAndLightmap		
+RedIsland\Media\Material\RiverSide	Sand		Lightmap		
+RedIsland\Media\Material\RiverSideToLakeBottom	Sand		TextureAndLightmap	color	16
+RedIsland\Media\Material\RockToDirt	Sand		TextureAndLightmap		
+RedIsland\Media\Material\WarpGround	Sand				
+RedIsland\Media\Material\Water	Water				
+RedIsland\Media\Material\WaterGround	Sand		Lightmap		
+RedIsland\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1D	NotCollidable		Texture	color	
+RedIsland\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1NoColorizeD	NotCollidable		Texture	color	
+RedIsland\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1D	NotCollidable		Texture	color	
+RedIsland\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1NoColorizeD	NotCollidable		Texture	color	
+RedIsland\Media\Modifier\StadiumOnTerrain\Deco	Sand		Lightmap		
+RedIsland\Media\Modifier\StadiumOnTerrain\DecoHill	Sand		TextureAndLightmap	color	32
+RedIsland\Media\Modifier\StadiumOnTerrain\DecoHill2	Sand		TextureAndLightmap	color	32
+RedIsland\Media\Modifier\StadiumOnTerrain\RoadVistaToDeco	Sand		TextureAndLightmap	color	32
+RedIsland\Media\Modifier\StadiumOnTerrain\StructureInWorld	Concrete		TextureAndLightmap		8
+RedIsland\Media\Modifier\StadiumOnTerrain\TrackBordersInWorld	Rubber		TextureAndLightmap		2.62
+RedIsland\Media\Modifier\StadiumOnTerrain\TrackBordersOffInWorld	Rubber		TextureAndLightmap		2.62
+RedIsland\Media\Modifier\StadiumOnTerrain\TrackWallClipsInWorld	Concrete		TextureAndLightmap		8
+RedIsland\Media\Modifier\StadiumOnTerrain\TrackWallInWorld	Concrete		TextureAndLightmap		32
+Stadium256\Media\Material\Grass	Green	WarpGrass2	Lightmap		
+Stadium256\Media\Material\WarpCeiling	Wood	WarpCeiling	TextureAndLightmap		8
+Stadium256\Media\Material\WarpDetails	Asphalt	WarpDetails	TextureAndLightmap		8
+Stadium256\Media\Material\WarpDetails_Dyna	Asphalt	WarpDetails_Dyna	TextureAndLightmap		8
+Stadium256\Media\Material\WarpFlag	NotCollidable				
+Stadium256\Media\Material\WarpGlass	Metal	WarpGlass	TextureAndLightmap		16
+Stadium256\Media\Material\WarpGlow	Metal		Texture		
+Stadium256\Media\Material\WarpGlow_Dyna	NotCollidable		Texture		
+Stadium256\Media\Material\WarpGrass	Green	WarpGrass	Lightmap		
+Stadium256\Media\Material\WarpLight	Metal	WarpLight	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpLightRay	Metal	WarpLightRay	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpLightRay_Dyna	Metal	WarpLightRay_Dyna	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpLight_Dyna	Metal	WarpLight_Dyna	TextureAndLightmap		
+Stadium256\Media\Material\WarpScreen155	MetalTrans	WarpScreen155	TextureAndLightmap		11.16
+Stadium256\Media\Material\WarpScreen155B	MetalTrans	WarpScreen155B	TextureAndLightmap		11.16
+Stadium256\Media\Material\WarpScreen155C	MetalTrans	WarpScreen155C	TextureAndLightmap		11.16
+Stadium256\Media\Material\WarpScreen16x9	MetalTrans	WarpScreen16x9	TextureAndLightmap		11.16
+Stadium256\Media\Material\WarpScreen16x9B	MetalTrans	WarpScreen16x9B			
+Stadium256\Media\Material\WarpScreen16x9C	MetalTrans	WarpScreen16x9C			
+Stadium256\Media\Material\WarpScreen1x4A	MetalTrans	WarpScreen1x4A	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreen2x1A	MetalTrans	WarpScreen2x1A	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreen2x3A	MetalTrans	WarpScreen2x3A	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreen2x3B	MetalTrans	WarpScreen2x3B	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreen4x1A	MetalTrans	WarpScreen4x1A	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreen4x1B	MetalTrans	WarpScreen4x1B	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreenBench16x1	MetalTrans	WarpScreenBench16x1	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpScreenBench8x1	MetalTrans	WarpScreenBench8x1	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpSpotLightLogo	Metal	WarpSpotLightLogo	TextureAndLightmap		2.62
+Stadium256\Media\Material\WarpTechnic	Metal	WarpTechnic	TextureAndLightmap		8
+Stadium256\Media\Material\WarpWall	Asphalt	WarpWall	TextureAndLightmap		8
+Stadium256\Media\Material\WarpWall2	Asphalt	WarpWall2	TextureAndLightmap		8
+Stadium256\Media\Material\WarpWall2Bottom	Asphalt	WarpWall2Bottom	TextureAndLightmap		256
+Stadium256\Media\Material_BlockCustom\WarpCeiling	Wood	WarpCeiling_WithLightmap	TextureAndLightmap		8
+Stadium256\Media\Material_BlockCustom\WarpDetails	Asphalt	WarpDetails_WithLightmap	TextureAndLightmap		8
+Stadium256\Media\Material_BlockCustom\WarpGlass	Metal	WarpGlass_WithLightmap	TextureAndLightmap		16
+Stadium256\Media\Material_BlockCustom\WarpTechnic	Metal	WarpTechnic_WithLightmap	TextureAndLightmap		8
+Stadium256\Media\Material_BlockCustom\WarpWall	Asphalt	WarpWall_WithLightmap	TextureAndLightmap		8
+Stadium256\Media\Material_BlockCustom\WarpWall2	Asphalt	WarpWall2_WithLightmap	TextureAndLightmap		8
+Stadium\Media\Material\16x9ScreenOff	MetalTrans	16x9ScreenOff			
+Stadium\Media\Material\Ad155Screen	MetalTrans		TextureAndLightmap		39.92
+Stadium\Media\Material\Ad155ScreenSmall	MetalTrans		TextureAndLightmap		4.98
+Stadium\Media\Material\Ad16x9Screen	MetalTrans	Ad16x9Screen			
+Stadium\Media\Material\Ad1x1Screen	MetalTrans	Ad1x1Screen	TextureAndLightmap		50.62
+Stadium\Media\Material\Ad2x1Screen	MetalTrans	Ad2x1Screen	TextureAndLightmap		32
+Stadium\Media\Material\Ad2x3Screen	MetalTrans	Ad2x3Screen	TextureAndLightmap		19.59
+Stadium\Media\Material\Ad2x3ScreenVeryBig	MetalTrans	Ad2x3ScreenVeryBig	TextureAndLightmap		195.87
+Stadium\Media\Material\Ad4x1Screen	MetalTrans	Ad4x1Screen	TextureAndLightmap		32
+Stadium\Media\Material\Canopy	Rubber	Canopy	Lightmap	color	
+Stadium\Media\Material\CanopyGlass	Plastic	CanopyGlass	TextureAndLightmap		2.3
+Stadium\Media\Material\CanopyStructure	Rubber	CanopyStructure	TextureAndLightmap		1.41
+Stadium\Media\Material\Chrono	NotCollidable	Chrono	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-00-00-001	NotCollidable	Chrono-00-00-001	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-00-00-01	NotCollidable	Chrono-00-00-01	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-00-00-10	NotCollidable	Chrono-00-00-10	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-00-01-00	NotCollidable	Chrono-00-01-00	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-00-10-00	NotCollidable	Chrono-00-10-00	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-01-00-00	NotCollidable	Chrono-01-00-00	TextureAndLightmap		2.62
+Stadium\Media\Material\Chrono-10-00-00	NotCollidable	Chrono-10-00-00	TextureAndLightmap		2.62
+Stadium\Media\Material\ChronoCheckpoint	NotCollidable	ChronoCheckpoint	TextureAndLightmap		4.99
+Stadium\Media\Material\ChronoCheckpoint-00-00-001	NotCollidable	ChronoCheckpoint-00-00-001	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-00-00-01	NotCollidable	ChronoCheckpoint-00-00-01	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-00-00-10	NotCollidable	ChronoCheckpoint-00-00-10	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-00-01-00	NotCollidable	ChronoCheckpoint-00-01-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-00-10-00	NotCollidable	ChronoCheckpoint-00-10-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-01-00-00	NotCollidable	ChronoCheckpoint-01-00-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoCheckpoint-10-00-00	NotCollidable	ChronoCheckpoint-10-00-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish	NotCollidable	ChronoFinish	TextureAndLightmap		5
+Stadium\Media\Material\ChronoFinish-00-00-001	NotCollidable	ChronoFinish-00-00-001	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-00-00-01	NotCollidable	ChronoFinish-00-00-01	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-00-00-10	NotCollidable	ChronoFinish-00-00-10	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-00-01-00	NotCollidable	ChronoFinish-00-01-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-00-10-00	NotCollidable	ChronoFinish-00-10-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-01-00-00	NotCollidable	ChronoFinish-01-00-00	TextureAndLightmap		0.88
+Stadium\Media\Material\ChronoFinish-10-00-00	NotCollidable	ChronoFinish-10-00-00	TextureAndLightmap		0.88
+Stadium\Media\Material\CollisionCanopy	Plastic				
+Stadium\Media\Material\CollisionGateGameplay	Concrete				
+Stadium\Media\Material\CollisionTrackBorder	Rubber				
+Stadium\Media\Material\CollisionWaterBorder	Plastic				
+Stadium\Media\Material\DecalCurbs	NotCollidable	DecalCurbs	Texture	color	
+Stadium\Media\Material\DecalGateGameplay	NotCollidable	DecalGateGameplay	Texture	color	
+Stadium\Media\Material\DecalMarks	NotCollidable	DecalMarks	Texture	color	
+Stadium\Media\Material\DecalMarksItems	NotCollidable	DecalMarksItems	Texture	color	
+Stadium\Media\Material\DecalMarksOnRoadIce	RoadIce				
+Stadium\Media\Material\DecalMarksRamp	NotCollidable	DecalMarksRamp	Texture	color	
+Stadium\Media\Material\DecalMarksStart	NotCollidable	DecalMarksStart	Texture	color	
+Stadium\Media\Material\DecalMarksStartOnRoadIce	RoadIce				
+Stadium\Media\Material\DecalObstaclePusher	NotCollidable	DecalObstaclePusher	Texture	color	
+Stadium\Media\Material\DecalObstacleTube	NotCollidable	DecalObstacleTube	Texture	color	
+Stadium\Media\Material\DecalObstacleTurnstileLeft	NotCollidable	DecalObstacleTurnstileLeft	Texture	color	
+Stadium\Media\Material\DecalObstacleTurnstileRight	NotCollidable	DecalObstacleTurnstileRight	Texture	color	
+Stadium\Media\Material\DecalPaint2Logo4x1	NotCollidable	DecalPaint2Logo4x1	Texture	color	
+Stadium\Media\Material\DecalPaint2Logo8x1	NotCollidable	DecalPaint2Logo8x1	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1A	NotCollidable	DecalPaint2Sponsor4x1A	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1B	NotCollidable	DecalPaint2Sponsor4x1B	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1C	NotCollidable	DecalPaint2Sponsor4x1C	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1D	NotCollidable	DecalPaint2Sponsor4x1D	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1NoColorizeA	NotCollidable	DecalPaint2Sponsor4x1NoColorizeA	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1NoColorizeB	NotCollidable	DecalPaint2Sponsor4x1NoColorizeB	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1NoColorizeC	NotCollidable	DecalPaint2Sponsor4x1NoColorizeC	Texture	color	
+Stadium\Media\Material\DecalPaint2Sponsor4x1NoColorizeD	NotCollidable	DecalPaint2Sponsor4x1NoColorizeD	Texture	color	
+Stadium\Media\Material\DecalPaintLogo4x1	NotCollidable	DecalPaintLogo4x1	Texture	color	
+Stadium\Media\Material\DecalPaintLogo8x1	NotCollidable	DecalPaintLogo8x1	Texture	color	
+Stadium\Media\Material\DecalPaintLogo8x1Colorize	NotCollidable	DecalPaintLogo8x1Colorize	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1A	NotCollidable	DecalPaintSponsor4x1A	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1B	NotCollidable	DecalPaintSponsor4x1B	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1C	NotCollidable	DecalPaintSponsor4x1C	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1D	NotCollidable	DecalPaintSponsor4x1D	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1NoColorizeA	NotCollidable	DecalPaintSponsor4x1NoColorizeA	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1NoColorizeB	NotCollidable	DecalPaintSponsor4x1NoColorizeB	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1NoColorizeC	NotCollidable	DecalPaintSponsor4x1NoColorizeC	Texture	color	
+Stadium\Media\Material\DecalPaintSponsor4x1NoColorizeD	NotCollidable	DecalPaintSponsor4x1NoColorizeD	Texture	color	
+Stadium\Media\Material\DecalPlatform	NotCollidable	DecalPlatform	Texture	color	
+Stadium\Media\Material\DecalSpecialMarks	NotCollidable		Texture	color	
+Stadium\Media\Material\DecalSpecialTurbo	NotCollidable	DecalSpecialTurbo	Texture	color	
+Stadium\Media\Material\DecalSponsor1x1BigA	NotCollidable	DecalSponsor1x1BigA	Texture	color	
+Stadium\Media\Material\DecalSponsor1x1BigAOnRoadIce	RoadIce				
+Stadium\Media\Material\DecalSponsor4x1AOnRoadIce	RoadIce				
+Stadium\Media\Material\DecalSponsor4x1BOnRoadIce	RoadIce				
+Stadium\Media\Material\DecalSponsor4x1COnRoadIce	RoadIce				
+Stadium\Media\Material\DecalSponsor4x1DOnRoadIce	RoadIce				
+Stadium\Media\Material\Deco	Grass		Lightmap		
+Stadium\Media\Material\DecoCliff	Concrete	DecoCliff	Lightmap	color	
+Stadium\Media\Material\DecoCliffBase	Asphalt	DecoCliffBase	TextureAndLightmap		8
+Stadium\Media\Material\DecoHill	Grass	DecoHill	TextureAndLightmap	color	32
+Stadium\Media\Material\DecoHill2	Grass	DecoHill2	TextureAndLightmap	color	32
+Stadium\Media\Material\DecoTechnics	Metal	DecoTechnics	TextureAndLightmap		7
+Stadium\Media\Material\GateGameplayScreen	MetalTrans	GateGameplayScreen	TextureAndLightmap		21.23
+Stadium\Media\Material\GlassWaterStart	Metal		Texture		
+Stadium\Media\Material\GlassWaterWall	NotCollidable	GlassWaterWall	Texture	color	
+Stadium\Media\Material\GlossyFloor	Metal	GlossyFloor	TextureAndLightmap		4.5
+Stadium\Media\Material\Grass	Grass	Grass	Lightmap		
+Stadium\Media\Material\GrassFence	NotCollidable				
+Stadium\Media\Material\GrassNoFence	Green		Lightmap		
+Stadium\Media\Material\ItemBase	Metal	ItemBase	TextureAndLightmap		2.66
+Stadium\Media\Material\ItemBorder	Metal	ItemBorder	TextureAndLightmap		1.37
+Stadium\Media\Material\ItemCactus	Metal	ItemCactus	TextureAndLightmap		6.07
+Stadium\Media\Material\ItemCurveSign	Concrete	ItemCurveSign	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemCurveSignB	Concrete	ItemCurveSignB	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemCurveSignC	Concrete	ItemCurveSignC	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemFlag	NotCollidable				
+Stadium\Media\Material\ItemFlagNoAnim	NotCollidable	ItemFlagNoAnim	Texture	color	
+Stadium\Media\Material\ItemInflatableFloor	Plastic	ItemInflatableFloor	TextureAndLightmap		8
+Stadium\Media\Material\ItemInflatableMat	Plastic	ItemInflatableMat	TextureAndLightmap		16
+Stadium\Media\Material\ItemInflatableTube	Metal	ItemInflatableTube	TextureAndLightmap		5.88
+Stadium\Media\Material\ItemLamp	Metal	ItemLamp	TextureAndLightmap		4.92
+Stadium\Media\Material\ItemLampLight	Metal	ItemLampLight	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemLampLightB	Metal	ItemLampLightB	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemLampLightC	Metal	ItemLampLightC	TextureAndLightmap		2.62
+Stadium\Media\Material\ItemObstacle	Plastic	ItemObstacle	TextureAndLightmap		12.27
+Stadium\Media\Material\ItemObstacleLight	Plastic	ItemObstacleLight	TextureAndLightmap		2
+Stadium\Media\Material\ItemObstacleLightOn	Plastic		TextureAndLightmap		1.28
+Stadium\Media\Material\ItemObstaclePusher	Plastic	ItemObstaclePusher	TextureAndLightmap		5.37
+Stadium\Media\Material\ItemPillar	Metal	ItemPillar	TextureAndLightmap		8
+Stadium\Media\Material\ItemPillar2	Metal	ItemPillar2	TextureAndLightmap		5.69
+Stadium\Media\Material\ItemRamp	Metal	ItemRamp	TextureAndLightmap		5.7
+Stadium\Media\Material\ItemRoadSign	Metal	ItemRoadSign	TextureAndLightmap		8
+Stadium\Media\Material\ItemSpectator	NotCollidable	ItemSpectator	TextureAndLightmap		8
+Stadium\Media\Material\ItemSpectatorLow	NotCollidable	ItemSpectatorLow			
+Stadium\Media\Material\ItemSupportConnector	Metal	ItemSupportConnector	TextureAndLightmap		2.74
+Stadium\Media\Material\ItemSupportTube	Metal	ItemSupportTube	TextureAndLightmap		4.95
+Stadium\Media\Material\ItemTorchFlame	MetalTrans	ItemTorchFlame	Texture	color	
+Stadium\Media\Material\ItemTrackBarrier	Metal	ItemTrackBarrier	TextureAndLightmap		8
+Stadium\Media\Material\ItemTrackBarrier2	Metal	ItemTrackBarrier2	TextureAndLightmap		4.59
+Stadium\Media\Material\ItemTrackBarrierB	Metal	ItemTrackBarrierB	TextureAndLightmap		2.56
+Stadium\Media\Material\ItemTrackBarrierC	Metal	ItemTrackBarrierC	TextureAndLightmap		2.56
+Stadium\Media\Material\ItemWrongWaySign	Concrete	ItemWrongWaySign	TextureAndLightmap		2.62
+Stadium\Media\Material\LightShape	Metal	LightShape	TextureAndLightmap		4
+Stadium\Media\Material\LightSpot	MetalTrans	LightSpot	TextureAndLightmap		0.22
+Stadium\Media\Material\LightSpot2	MetalTrans	LightSpot2	TextureAndLightmap		2.62
+Stadium\Media\Material\LightTubeBig	Metal	LightTubeBig	TextureAndLightmap		4
+Stadium\Media\Material\LightTubeSmall	Metal	LightTubeSmall	TextureAndLightmap		4.42
+Stadium\Media\Material\OpenTechBorders	Asphalt	OpenTechBorders	TextureAndLightmap		8
+Stadium\Media\Material\Penalty	Grass		TextureAndLightmap	color	32
+Stadium\Media\Material\PlatformTech	Asphalt	PlatformTech	TextureAndLightmap		32
+Stadium\Media\Material\PodiumBorder	Metal	PodiumBorder	TextureAndLightmap		2.23
+Stadium\Media\Material\PodiumMedalMetal	Metal	PodiumMedalMetal	TextureAndLightmap		1.46
+Stadium\Media\Material\PodiumScreen155	MetalTrans	PodiumScreen155	TextureAndLightmap		11.16
+Stadium\Media\Material\PodiumScreen16x9	MetalTrans	PodiumScreen16x9			
+Stadium\Media\Material\PodiumSelfIllum	Metal	PodiumSelfIllum	TextureAndLightmap		1.48
+Stadium\Media\Material\PodiumStepScreen	Metal	PodiumStepScreen	TextureAndLightmap		8.75
+Stadium\Media\Material\PoolBorders	Plastic	PoolBorders	TextureAndLightmap		10.61
+Stadium\Media\Material\Pylon	Metal	Pylon	TextureAndLightmap		16
+Stadium\Media\Material\RaceAd6x1	MetalTrans	RaceAd6x1	TextureAndLightmap		6.1
+Stadium\Media\Material\RaceArchCheckpoint	Metal	RaceArchCheckpoint	TextureAndLightmap		11.11
+Stadium\Media\Material\RaceArchCheckpointSmall	Metal	RaceArchCheckpointSmall	TextureAndLightmap		11.24
+Stadium\Media\Material\RaceArchFinish	Metal	RaceArchFinish	TextureAndLightmap		11
+Stadium\Media\Material\RaceArchFinishSmall	Metal	RaceArchFinishSmall	TextureAndLightmap		11.05
+Stadium\Media\Material\RaceScreenStart	MetalTrans	RaceScreenStart	TextureAndLightmap		4.83
+Stadium\Media\Material\RaceScreenStartMed	MetalTrans	RaceScreenStartMed	TextureAndLightmap		2.18
+Stadium\Media\Material\RaceScreenStartSmall	MetalTrans	RaceScreenStartSmall	TextureAndLightmap		2.62
+Stadium\Media\Material\RaceScreenStartSmall8m	MetalTrans	RaceScreenStartSmall8m	TextureAndLightmap		1.27
+Stadium\Media\Material\RaceTriggerFXCheckpoint	NotCollidable	RaceTriggerFXCheckpoint	Texture	color	
+Stadium\Media\Material\RaceTriggerFXFinish	NotCollidable	RaceTriggerFXFinish	Texture	color	
+Stadium\Media\Material\RaceTriggerFXMultilap	NotCollidable	RaceTriggerFXMultilap	Texture	color	
+Stadium\Media\Material\RoadBump	RoadSynthetic	RoadBump	TextureAndLightmap		32
+Stadium\Media\Material\RoadDirt	Dirt	RoadDirt	TextureAndLightmap	color	32
+Stadium\Media\Material\RoadDirtFullColorize	Dirt	RoadDirtFullColorize	TextureAndLightmap	color	32
+Stadium\Media\Material\RoadIce	RoadIce	RoadIce	TextureAndLightmap	color	32
+Stadium\Media\Material\RoadTech	Asphalt	RoadTech	TextureAndLightmap		32
+Stadium\Media\Material\RoadTechSubIce	RoadIce		TextureAndLightmap		32
+Stadium\Media\Material\RoadVista	Tarmac		TextureAndLightmap	color	32
+Stadium\Media\Material\RoadVistaToDeco	Dirt		TextureAndLightmap	color	32
+Stadium\Media\Material\ScreenBack	RoadSynthetic	ScreenBack	TextureAndLightmap		5.5
+Stadium\Media\Material\ScreenPusher	Plastic	ScreenPusher	TextureAndLightmap		4
+Stadium\Media\Material\Show4x1	Metal	Show4x1	TextureAndLightmap		16
+Stadium\Media\Material\SpeakerFront	Metal	SpeakerFront	TextureAndLightmap		2
+Stadium\Media\Material\SpeakerSide	Metal	SpeakerSide	TextureAndLightmap		1.32
+Stadium\Media\Material\SpecialFXGateGameplay	NotCollidable	SpecialFXGateGameplay	Texture	color	
+Stadium\Media\Material\SpecialFXTurbo	NotCollidable	SpecialFXTurbo	Texture	color	
+Stadium\Media\Material\SpecialSignOff	MetalTrans	SpecialSignOff	TextureAndLightmap		2.86
+Stadium\Media\Material\SpecialSignTurbo	MetalTrans	SpecialSignTurbo	TextureAndLightmap		2
+Stadium\Media\Material\Speedometer	Metal	Speedometer	TextureAndLightmap		8
+Stadium\Media\Material\SpeedometerLight	Metal	SpeedometerLight	TextureAndLightmap		1.12
+Stadium\Media\Material\SpeedometerLight_Dyna	Metal	SpeedometerLight_Dyna	TextureAndLightmap		4
+Stadium\Media\Material\Structure	ResonantMetal	Structure	TextureAndLightmap		16
+Stadium\Media\Material\StructureNoSkin	ResonantMetal		TextureAndLightmap		16
+Stadium\Media\Material\StructureTruss	Metal		TextureAndLightmap		16
+Stadium\Media\Material\StructureTrussTransparent	Asphalt		TextureAndLightmap		16
+Stadium\Media\Material\Technics	Metal	Technics	TextureAndLightmap		12.02
+Stadium\Media\Material\TechnicsSpecials	Metal	TechnicsSpecials	TextureAndLightmap		16
+Stadium\Media\Material\TechnicsStep	Metal	TechnicsStep	TextureAndLightmap		4
+Stadium\Media\Material\TechnicsStepLow	Metal		TextureAndLightmap		3.54
+Stadium\Media\Material\TechnicsTrims	Metal	TechnicsTrims	TextureAndLightmap		32
+Stadium\Media\Material\TechnicsTrimsColorize	Metal	TechnicsTrimsColorize	TextureAndLightmap		32
+Stadium\Media\Material\ThemeDesertBarrier	Concrete		TextureAndLightmap		2.89
+Stadium\Media\Material\ThemeRallyBarrier	Concrete	ThemeRallyBarrier	TextureAndLightmap		2.86
+Stadium\Media\Material\ThemeRallyCastleBorders	Concrete	ThemeRallyCastleBorders	TextureAndLightmap		16
+Stadium\Media\Material\ThemeRallyCastleBordersTransparent	Concrete	ThemeRallyCastleBordersTransparent	TextureAndLightmap		16
+Stadium\Media\Material\ThemeRallyCastleRoof	MetalTrans	ThemeRallyCastleRoof	TextureAndLightmap		16
+Stadium\Media\Material\ThemeRallyCastleWall	Concrete	ThemeRallyCastleWall	Lightmap	color	
+Stadium\Media\Material\ThemeRallyCastleWallUV	Concrete	ThemeRallyCastleWallUV	TextureAndLightmap		32
+Stadium\Media\Material\ThemeSnowRoad	Wood	ThemeSnowRoad	TextureAndLightmap		16
+Stadium\Media\Material\ThemeSnowRoadBorder	Wood	ThemeSnowRoadBorder	TextureAndLightmap		5.93
+Stadium\Media\Material\ThemeSnowTempleDetails	Metal	ThemeSnowTempleDetails	TextureAndLightmap		9.68
+Stadium\Media\Material\ThemeSnowTempleFloor	Wood	ThemeSnowTempleFloor	TextureAndLightmap		16
+Stadium\Media\Material\ThemeSnowTempleLamp	Metal	ThemeSnowTempleLamp	TextureAndLightmap		2.62
+Stadium\Media\Material\ThemeSnowTempleTransparent	MetalTrans	ThemeSnowTempleTransparent	TextureAndLightmap		1
+Stadium\Media\Material\TrackBorders	Rubber	TrackBorders	TextureAndLightmap		16
+Stadium\Media\Material\TrackBordersOff	Rubber	TrackBordersOff	TextureAndLightmap		16
+Stadium\Media\Material\TrackWall	Wood	TrackWall	TextureAndLightmap	color	16
+Stadium\Media\Material\TrackWallClips	ResonantMetal	TrackWallClips	TextureAndLightmap		32
+Stadium\Media\Material\TrackWallClipsNoSkin	ResonantMetal		TextureAndLightmap		32
+Stadium\Media\Material\TrackWallClipsSubIce	RoadIce		TextureAndLightmap		32
+Stadium\Media\Material\TrackWallNoSkin	Wood		TextureAndLightmap	color	32
+Stadium\Media\Material\TriggerFXGateGameplay	NotCollidable	TriggerFXGateGameplay	Texture	color	
+Stadium\Media\Material\TriggerFXTurbo	NotCollidable	TriggerFXTurbo	Texture	color	
+Stadium\Media\Material\Underwater	Plastic	Underwater	TextureAndLightmap		4
+Stadium\Media\Material\Water	NotCollidable	Water		color	
+Stadium\Media\Material\WaterBorders	Plastic	WaterBorders	TextureAndLightmap		10.17
+Stadium\Media\Material\Waterground	Concrete	Waterground	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomBricks	Pavement	CustomBricks	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomConcrete	Concrete	CustomConcrete	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomDirt	Dirt	CustomDirt	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomGlass	Green	CustomGlass	Lightmap		
+Stadium\Media\Material_BlockCustom\CustomGrass	Green	CustomGrass	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomIce	Ice	CustomIce	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomMetal	Metal	CustomMetal	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomMetalPainted	Metal	CustomMetalPainted	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomModAddSelfIllum	Concrete	CustomModAddSelfIllum	Texture	color	
+Stadium\Media\Material_BlockCustom\CustomModAddSelfIllum2	Concrete	CustomModAddSelfIllum2	Texture	color	
+Stadium\Media\Material_BlockCustom\CustomModColorize	Concrete	CustomModColorize	TextureAndLightmap		8
+Stadium\Media\Material_BlockCustom\CustomModColorize2	Concrete	CustomModColorize2	TextureAndLightmap		8
+Stadium\Media\Material_BlockCustom\CustomModDecal	NotCollidable	CustomModDecal	Texture	color	
+Stadium\Media\Material_BlockCustom\CustomModDecal2	NotCollidable	CustomModDecal2	Texture	color	
+Stadium\Media\Material_BlockCustom\CustomModOpaque	Concrete	CustomModOpaque	TextureAndLightmap		8
+Stadium\Media\Material_BlockCustom\CustomModOpaque2	Concrete	CustomModOpaque2	TextureAndLightmap		8
+Stadium\Media\Material_BlockCustom\CustomModSelfIllum	Concrete	CustomModSelfIllum	TextureAndLightmap		2.62
+Stadium\Media\Material_BlockCustom\CustomModSelfIllum2	Concrete	CustomModSelfIllum2	TextureAndLightmap		2.62
+Stadium\Media\Material_BlockCustom\CustomModSelfIllumSimple	Concrete	CustomModSelfIllumSimple	TextureAndLightmap		4
+Stadium\Media\Material_BlockCustom\CustomModSelfIllumSimple2	Concrete	CustomModSelfIllumSimple2	TextureAndLightmap		4
+Stadium\Media\Material_BlockCustom\CustomModTrans	MetalTrans	CustomModTrans	TextureAndLightmap		8.94
+Stadium\Media\Material_BlockCustom\CustomModTrans2	MetalTrans	CustomModTrans2	TextureAndLightmap		8.94
+Stadium\Media\Material_BlockCustom\CustomPlastic	Plastic	CustomPlastic	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomPlasticShiny	Plastic	CustomPlasticShiny	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomRock	Rock	CustomRock	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomRoughWood	Wood	CustomRoughWood	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomSand	Sand	CustomSand	Lightmap	color	
+Stadium\Media\Material_BlockCustom\CustomSnow	Snow	CustomSnow	Lightmap	color	
+Stadium\Media\Modifier\Boost2\Collision	Concrete				
+Stadium\Media\Modifier\Boost2\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Boost2\CollisionGrass	Green				
+Stadium\Media\Modifier\Boost2\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Boost2\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Boost2\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Boost2\Collision_Deprecated	Concrete				
+Stadium\Media\Modifier\Boost2\Decal	NotCollidable	Boost2_Decal	Texture	color	
+Stadium\Media\Modifier\Boost2\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Boost2\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Boost2\Sign	MetalTrans	Boost2_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Boost2\SignOff	MetalTrans	Boost2_SignOff	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Boost2\SpecialFX	NotCollidable	Boost2_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Boost2\TriggerFX	NotCollidable	Boost2_TriggerFX	Texture	color	
+Stadium\Media\Modifier\Boost\Collision	Concrete				
+Stadium\Media\Modifier\Boost\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Boost\CollisionGrass	Green				
+Stadium\Media\Modifier\Boost\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Boost\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Boost\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Boost\Collision_Deprecated	Concrete				
+Stadium\Media\Modifier\Boost\Decal	NotCollidable	Boost_Decal	Texture	color	
+Stadium\Media\Modifier\Boost\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Boost\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Boost\Sign	MetalTrans	Boost_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Boost\SignOff	MetalTrans	Boost_SignOff	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Boost\SpecialFX	NotCollidable	Boost_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Boost\TriggerFX	NotCollidable	Boost_TriggerFX	Texture	color	
+Stadium\Media\Modifier\Cruise\Collision	Concrete				
+Stadium\Media\Modifier\Cruise\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Cruise\CollisionGrass	Green				
+Stadium\Media\Modifier\Cruise\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Cruise\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Cruise\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Cruise\Decal	NotCollidable	Cruise_Decal	Texture	color	
+Stadium\Media\Modifier\Cruise\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Cruise\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Cruise\Sign	MetalTrans	Cruise_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Cruise\SpecialFX	NotCollidable	Cruise_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Cruise\TriggerFX	NotCollidable	Cruise_TriggerFX	Texture	color	
+Stadium\Media\Modifier\Fragile\Collision	Concrete				
+Stadium\Media\Modifier\Fragile\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Fragile\CollisionGrass	Green				
+Stadium\Media\Modifier\Fragile\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Fragile\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Fragile\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Fragile\Decal	NotCollidable	Fragile_Decal	Texture	color	
+Stadium\Media\Modifier\Fragile\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Fragile\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Fragile\Sign	MetalTrans	Fragile_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Fragile\SpecialFX	NotCollidable	Fragile_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Fragile\TriggerFX	NotCollidable	Fragile_TriggerFX	Texture	color	
+Stadium\Media\Modifier\GateGameplayDesert\Collision	Concrete				
+Stadium\Media\Modifier\GateGameplayDesert\Decal	NotCollidable	GateGameplayDesert_Decal	Texture	color	
+Stadium\Media\Modifier\GateGameplayDesert\Screen	MetalTrans	GateGameplayDesert_Screen	TextureAndLightmap		2.62
+Stadium\Media\Modifier\GateGameplayRally\Collision	Concrete				
+Stadium\Media\Modifier\GateGameplayRally\Decal	NotCollidable	GateGameplayRally_Decal	Texture	color	
+Stadium\Media\Modifier\GateGameplayRally\Screen	MetalTrans	GateGameplayRally_Screen	TextureAndLightmap		2.62
+Stadium\Media\Modifier\GateGameplayRally\Sign	MetalTrans	GateGameplayRally_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\GateGameplaySnow\Collision	Concrete				
+Stadium\Media\Modifier\GateGameplaySnow\Decal	NotCollidable	GateGameplaySnow_Decal	Texture	color	
+Stadium\Media\Modifier\GateGameplaySnow\Screen	MetalTrans	GateGameplaySnow_Screen	TextureAndLightmap		2.62
+Stadium\Media\Modifier\GateGameplaySnow\Sign	MetalTrans	GateGameplaySnow_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\InvisibleDecal\InvisibleDecal		Invisible_Dirt,Invisible_TechMagnetic,Invisible_Asphalt,Invisible_ResonantMetal,Invisible_Plastic,Invisible_Concrete,Invisible_Pavement,Invisible_Snow,Invisible_TechSuperMagnetic,Invisible_Metal,Invisible_TechMagneticAccel,Invisible_NotCollidable,Invisible_Sand,Invisible_Wood,Invisible_RoadIce,Invisible_Ice,Invisible_MetalTrans,Invisible_RoadSynthetic,Invisible_Grass,Invisible_Green,Invisible_Rubber,Invisible_Rock			
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLevel0	Plastic	ItemObstacleDiscontinuous_ItemObstacleLevel0	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLevel1	Plastic	ItemObstacleDiscontinuous_ItemObstacleLevel1	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLevel2	Plastic	ItemObstacleDiscontinuous_ItemObstacleLevel2	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLightLevel0	Plastic	ItemObstacleDiscontinuous_ItemObstacleLightLevel0	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLightLevel1	Plastic	ItemObstacleDiscontinuous_ItemObstacleLightLevel1	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstacleLightLevel2	Plastic	ItemObstacleDiscontinuous_ItemObstacleLightLevel2	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstaclePusherLevel0	Plastic	ItemObstacleDiscontinuous_ItemObstaclePusherLevel0	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstaclePusherLevel1	Plastic	ItemObstacleDiscontinuous_ItemObstaclePusherLevel1	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ItemObstaclePusherLevel2	Plastic	ItemObstacleDiscontinuous_ItemObstaclePusherLevel2	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ScreenPusherLevel0	Plastic	ItemObstacleDiscontinuous_ScreenPusherLevel0	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ScreenPusherLevel1	Plastic	ItemObstacleDiscontinuous_ScreenPusherLevel1	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacleDiscontinuous\ScreenPusherLevel2	Plastic	ItemObstacleDiscontinuous_ScreenPusherLevel2	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\DecalObstacleOff	Concrete				
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLevel0	Plastic	ItemObstacle_ItemObstacleLevel0	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLevel1	Plastic	ItemObstacle_ItemObstacleLevel1	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLevel2	Plastic	ItemObstacle_ItemObstacleLevel2	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLightLevel0	Plastic	ItemObstacle_ItemObstacleLightLevel0	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLightLevel1	Plastic	ItemObstacle_ItemObstacleLightLevel1	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\ItemObstacleLightLevel2	Plastic	ItemObstacle_ItemObstacleLightLevel2	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\ItemObstaclePusherLevel0	Plastic	ItemObstacle_ItemObstaclePusherLevel0	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ItemObstaclePusherLevel1	Plastic	ItemObstacle_ItemObstaclePusherLevel1	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ItemObstaclePusherLevel2	Plastic	ItemObstacle_ItemObstaclePusherLevel2	TextureAndLightmap		8
+Stadium\Media\Modifier\ItemObstacle\ScreenPusherLevel0	Plastic	ItemObstacle_ScreenPusherLevel0	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\ScreenPusherLevel1	Plastic	ItemObstacle_ScreenPusherLevel1	TextureAndLightmap		2.62
+Stadium\Media\Modifier\ItemObstacle\ScreenPusherLevel2	Plastic	ItemObstacle_ScreenPusherLevel2	TextureAndLightmap		2.62
+Stadium\Media\Modifier\NoBrake\Collision	Concrete				
+Stadium\Media\Modifier\NoBrake\CollisionDirt	Dirt				
+Stadium\Media\Modifier\NoBrake\CollisionGrass	Green				
+Stadium\Media\Modifier\NoBrake\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\NoBrake\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\NoBrake\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\NoBrake\Decal	NotCollidable	NoBrake_Decal	Texture	color	
+Stadium\Media\Modifier\NoBrake\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\NoBrake\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\NoBrake\Sign	MetalTrans	NoBrake_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\NoBrake\SpecialFX	NotCollidable	NoBrake_SpecialFX	Texture	color	
+Stadium\Media\Modifier\NoBrake\TriggerFX	NotCollidable	NoBrake_TriggerFX	Texture	color	
+Stadium\Media\Modifier\NoEngine\Collision	Concrete				
+Stadium\Media\Modifier\NoEngine\CollisionDirt	Dirt				
+Stadium\Media\Modifier\NoEngine\CollisionGrass	Green				
+Stadium\Media\Modifier\NoEngine\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\NoEngine\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\NoEngine\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\NoEngine\Decal	NotCollidable	NoEngine_Decal	Texture	color	
+Stadium\Media\Modifier\NoEngine\DecalOnRoadIce	Concrete				
+Stadium\Media\Modifier\NoEngine\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\NoEngine\Sign	MetalTrans	NoEngine_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\NoEngine\SpecialFX	NotCollidable	NoEngine_SpecialFX	Texture	color	
+Stadium\Media\Modifier\NoEngine\TriggerFX	NotCollidable	NoEngine_TriggerFX	Texture	color	
+Stadium\Media\Modifier\NoSteering\Collision	Concrete				
+Stadium\Media\Modifier\NoSteering\CollisionDirt	Dirt				
+Stadium\Media\Modifier\NoSteering\CollisionGrass	Green				
+Stadium\Media\Modifier\NoSteering\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\NoSteering\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\NoSteering\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\NoSteering\Decal	NotCollidable	NoSteering_Decal	Texture	color	
+Stadium\Media\Modifier\NoSteering\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\NoSteering\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\NoSteering\Sign	MetalTrans	NoSteering_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\NoSteering\SpecialFX	NotCollidable	NoSteering_SpecialFX	Texture	color	
+Stadium\Media\Modifier\NoSteering\TriggerFX	NotCollidable	NoSteering_TriggerFX	Texture	color	
+Stadium\Media\Modifier\PlatformDirt\DecalPlatform	NotCollidable	PlatformDirt_DecalPlatform	Texture	color	
+Stadium\Media\Modifier\PlatformDirt\Deco	Sand		Lightmap		
+Stadium\Media\Modifier\PlatformDirt\DecoCliff	Asphalt	PlatformDirt_DecoCliff	Lightmap	color	
+Stadium\Media\Modifier\PlatformDirt\DecoCliffBase	Asphalt	PlatformDirt_DecoCliffBase	TextureAndLightmap		8
+Stadium\Media\Modifier\PlatformDirt\DecoGrass	Sand	PlatformDirt_DecoGrass	Lightmap	color	
+Stadium\Media\Modifier\PlatformDirt\DecoHill	Sand	PlatformDirt_DecoHill	TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformDirt\DecoHill2	Sand	PlatformDirt_DecoHill2	TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformDirt\OpenTechBorders	Dirt	PlatformDirt_OpenTechBorders	TextureAndLightmap		8
+Stadium\Media\Modifier\PlatformDirt\Penalty	Sand		TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformDirt\PlatformTech	Dirt	PlatformDirt_PlatformTech	TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformDirt\TrackWall	Asphalt	PlatformDirt_TrackWall	TextureAndLightmap	color	16
+Stadium\Media\Modifier\PlatformGrass\DecalPlatform	NotCollidable	PlatformGrass_DecalPlatform	Texture	color	
+Stadium\Media\Modifier\PlatformGrass\DecoCliff	Asphalt	PlatformGrass_DecoCliff	Lightmap	color	
+Stadium\Media\Modifier\PlatformGrass\OpenTechBorders	Green	PlatformGrass_OpenTechBorders	TextureAndLightmap		8
+Stadium\Media\Modifier\PlatformGrass\PlatformTech	Green	PlatformGrass_PlatformTech	TextureAndLightmap		32
+Stadium\Media\Modifier\PlatformGrass\TrackWall	Asphalt	PlatformGrass_TrackWall	TextureAndLightmap	color	16
+Stadium\Media\Modifier\PlatformIce\DecalPlatform	NotCollidable	PlatformIce_DecalPlatform	Texture	color	
+Stadium\Media\Modifier\PlatformIce\Deco	Snow		Lightmap		
+Stadium\Media\Modifier\PlatformIce\DecoCliff	Concrete	PlatformIce_DecoCliff	Lightmap	color	
+Stadium\Media\Modifier\PlatformIce\DecoCliffBase	Asphalt	PlatformIce_DecoCliffBase	TextureAndLightmap		8
+Stadium\Media\Modifier\PlatformIce\DecoGrass	Ice	PlatformIce_DecoGrass	Lightmap	color	
+Stadium\Media\Modifier\PlatformIce\DecoHill	Snow	PlatformIce_DecoHill	TextureAndLightmap	color	34.88
+Stadium\Media\Modifier\PlatformIce\DecoHill2	Snow	PlatformIce_DecoHill2	TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformIce\OpenTechBorders	RoadIce	PlatformIce_OpenTechBorders	TextureAndLightmap	color	8
+Stadium\Media\Modifier\PlatformIce\Penalty	Snow		TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformIce\PlatformTech	RoadIce	PlatformIce_PlatformTech	TextureAndLightmap	color	32
+Stadium\Media\Modifier\PlatformIce\TrackWall	Asphalt	PlatformIce_TrackWall	TextureAndLightmap	color	16
+Stadium\Media\Modifier\PlatformPlastic\DecalPlatform	NotCollidable	PlatformPlastic_DecalPlatform	Texture	color	
+Stadium\Media\Modifier\PlatformPlastic\PlatformTech	Plastic	PlatformPlastic_PlatformTech	TextureAndLightmap	color	32
+Stadium\Media\Modifier\Reset\Collision	Concrete				
+Stadium\Media\Modifier\Reset\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Reset\CollisionGrass	Green				
+Stadium\Media\Modifier\Reset\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Reset\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Reset\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Reset\Decal	NotCollidable	Reset_Decal	Texture	color	
+Stadium\Media\Modifier\Reset\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Reset\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Reset\Sign	MetalTrans	Reset_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Reset\SpecialFX	NotCollidable	Reset_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Reset\TriggerFX	NotCollidable	Reset_TriggerFX	Texture	color	
+Stadium\Media\Modifier\SlowMotion\Collision	Concrete				
+Stadium\Media\Modifier\SlowMotion\CollisionDirt	Dirt				
+Stadium\Media\Modifier\SlowMotion\CollisionGrass	Green				
+Stadium\Media\Modifier\SlowMotion\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\SlowMotion\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\SlowMotion\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\SlowMotion\Decal	NotCollidable	SlowMotion_Decal	Texture	color	
+Stadium\Media\Modifier\SlowMotion\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\SlowMotion\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\SlowMotion\Sign	MetalTrans	SlowMotion_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\SlowMotion\SpecialFX	NotCollidable	SlowMotion_SpecialFX	Texture	color	
+Stadium\Media\Modifier\SlowMotion\TriggerFX	NotCollidable	SlowMotion_TriggerFX	Texture	color	
+Stadium\Media\Modifier\Turbo2\Collision	Concrete				
+Stadium\Media\Modifier\Turbo2\CollisionDirt	Dirt				
+Stadium\Media\Modifier\Turbo2\CollisionGrass	Green				
+Stadium\Media\Modifier\Turbo2\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\Turbo2\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\Turbo2\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\Turbo2\Decal	NotCollidable	Turbo2_Decal	Texture	color	
+Stadium\Media\Modifier\Turbo2\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\Turbo2\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Turbo2\Sign	MetalTrans	Turbo2_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Turbo2\SignOff	MetalTrans	Turbo2_SignOff	TextureAndLightmap		2.62
+Stadium\Media\Modifier\Turbo2\SpecialFX	NotCollidable	Turbo2_SpecialFX	Texture	color	
+Stadium\Media\Modifier\Turbo2\TriggerFX	NotCollidable	Turbo2_TriggerFX	Texture	color	
+Stadium\Media\Modifier\TurboRoulette\Collision	Concrete				
+Stadium\Media\Modifier\TurboRoulette\CollisionDirt	Dirt				
+Stadium\Media\Modifier\TurboRoulette\CollisionGrass	Green				
+Stadium\Media\Modifier\TurboRoulette\CollisionPlastic	Plastic				
+Stadium\Media\Modifier\TurboRoulette\CollisionRoadIce	RoadIce				
+Stadium\Media\Modifier\TurboRoulette\CollisionRoadSynthetic	RoadSynthetic				
+Stadium\Media\Modifier\TurboRoulette\Decal	NotCollidable	TurboRoulette_Decal	Texture	color	
+Stadium\Media\Modifier\TurboRoulette\DecalOnRoadIce	RoadIce				
+Stadium\Media\Modifier\TurboRoulette\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\TurboRoulette\Sign	MetalTrans	TurboRoulette_Sign	TextureAndLightmap		2.62
+Stadium\Media\Modifier\TurboRoulette\SignOff	MetalTrans	TurboRoulette_SignOff	TextureAndLightmap		2.62
+Stadium\Media\Modifier\TurboRoulette\SpecialFX	NotCollidable	TurboRoulette_SpecialFX	Texture	color	
+Stadium\Media\Modifier\TurboRoulette\TriggerFX	NotCollidable	TurboRoulette_TriggerFX	Texture	color	
+Stadium\Media\Modifier\Turbo\Decal	NotCollidable		Texture	color	
+Stadium\Media\Modifier\Turbo\DecalOnRoadIce	DevDebug				
+Stadium\Media\Modifier\Turbo\DecalPlatform	NotCollidable				
+Stadium\Media\Modifier\Turbo\Sign	MetalTrans		TextureAndLightmap		2.62
+Stadium\Media\Modifier\Turbo\SignOff	MetalTrans		TextureAndLightmap		2.62
+WhiteShore\Media\Material\Beach	Sand		Lightmap		
+WhiteShore\Media\Material\Land	Snow		Lightmap		
+WhiteShore\Media\Material\WarpGround	WetDirtRoad				
+WhiteShore\Media\Material\Water	Water				
+WhiteShore\Media\Material\WaterBottom	Sand		Lightmap		
+WhiteShore\Media\Material\WaterShore	Sand		TextureAndLightmap		
+WhiteShore\Media\Material\WaterShoreRocky	Rock		TextureAndLightmap		
+WhiteShore\Media\Material\WaterShoreRockyToWaterBottom	Rock		TextureAndLightmap		
+WhiteShore\Media\Material\WaterShoreToBeach	Sand		TextureAndLightmap		
+WhiteShore\Media\Material\WaterShoreToWaterBottom	Sand		TextureAndLightmap		
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1D	NotCollidable		Texture	color	
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecalPaint2Sponsor4x1NoColorizeD	NotCollidable		Texture	color	
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1D	NotCollidable		Texture	color	
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecalPaintSponsor4x1NoColorizeD	NotCollidable		Texture	color	
+WhiteShore\Media\Modifier\StadiumOnTerrain\Deco	Snow		Lightmap		
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecoHill	Snow		TextureAndLightmap	color	32
+WhiteShore\Media\Modifier\StadiumOnTerrain\DecoHill2	Snow		TextureAndLightmap	color	32
+WhiteShore\Media\Modifier\StadiumOnTerrain\RoadVistaToDeco	Snow		TextureAndLightmap	color	32
+WhiteShore\Media\Modifier\StadiumOnTerrain\StructureInWorld	Concrete		TextureAndLightmap		8
+WhiteShore\Media\Modifier\StadiumOnTerrain\TrackBordersInWorld	Rubber		TextureAndLightmap		2.62
+WhiteShore\Media\Modifier\StadiumOnTerrain\TrackBordersOffInWorld	Rubber		TextureAndLightmap		2.62
+WhiteShore\Media\Modifier\StadiumOnTerrain\TrackWallClipsInWorld	Concrete		TextureAndLightmap		8
+WhiteShore\Media\Modifier\StadiumOnTerrain\TrackWallInWorld	Concrete		TextureAndLightmap		32

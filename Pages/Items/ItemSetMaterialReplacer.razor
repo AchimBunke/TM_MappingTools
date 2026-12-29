@@ -1,0 +1,602 @@
+@page "/item-set-material-replacer"
+@inherits TM_MappingTools.Pages.SessionStorageComponentBase
+@implements IDisposable
+@using System.Diagnostics
+@using System.IO.Compression
+@using GBX.NET.Engines.Plug
+@using TM_MappingTools.Services
+
+@inject GameMaterialCatalog Catalog
+@inject ToolMessageService ToolMessageService
+@inject IJSRuntime JS
+
+<PageTitle>Item Set Material Replacer</PageTitle>
+
+<ToolPageLayout IconClass="bi-palette2" Title="Item Set Material Replacer"
+                Description="Replace materials, collision physics and names in a whole folder of items, for several sets at once."
+                HelpDescription="How materials, collision, names and combinations work.">
+    <IORow>
+        <ToolIORow>
+            <InputContent>
+                <ToolCard Title="Item Set" Description="Load a .zip of your item folder, subfolders are kept.">
+                    <FileLoader FileService="ItemSetFileService" NoFileMessage="No files loaded."
+                                DropHintMessage="Drop the zip here" Accept=".zip"
+                                AllowMultiple="false" MessageSource="@ToolName" />
+                </ToolCard>
+            </InputContent>
+            <ExportContent>
+                <ToolCard Title="Export" Class="tool-export-panel" BodyClass="tool-export-panel-body" Description="Export all sets as one zip.">
+                    <ExportPanel EmptyMessage="Run Execute to generate export content." Items="_exportItems" />
+                </ToolCard>
+            </ExportContent>
+        </ToolIORow>
+    </IORow>
+
+    <Main>
+        <ToolCard Title="Actions">
+            <ExecuteAction Execute="ExecuteToolAsync" UseSelectedTracks="false" MessageSource="@ToolName"
+                           ExecutionTargetOverwrite="@ExecutionTarget" Tooltip="Create all sets."
+                           CanExecute="CanExecuteTool" ValidationIssues="_issues" />
+            @if (_progress is not null)
+            {
+                <ToolProgress @ref="_progressBar" Title="@_progress" Max="_progressMax" OnCancel="() => _cancel = true" />
+            }
+        </ToolCard>
+
+        @if (_loadError is not null)
+        {
+            <p class="text-danger small">Could not load the game material list: @_loadError</p>
+        }
+
+        <ToolCard Title="Configuration" Description="Save all replacements below as a .json file and load them again for any item set. Loading replaces the current ones.">
+            <div class="set-configuration">
+                <button type="button" class="btn btn-sm btn-outline-primary" @onclick="SaveConfigurationAsync">Save configuration</button>
+                @* a new input each time, otherwise the same file can't be loaded twice *@
+                <InputFile @key="_configurationInput" id="set-configuration-file" class="visually-hidden" accept=".json" OnChange="LoadConfigurationAsync" />
+                <label for="set-configuration-file" class="btn btn-sm btn-outline-primary">Load configuration</label>
+                @if (_configurationMessage is not null)
+                {
+                    <span class="small @(_configurationFailed ? "text-danger" : "text-muted")" role="status">@_configurationMessage</span>
+                }
+            </div>
+        </ToolCard>
+
+        @if (_content is not null)
+        {
+            <ToolCard Title="Output" Description="These sets are created when you click Execute.">
+                <ul class="set-outputs">
+                    @foreach (var output in _outputs.Take(MaxListedOutputs))
+                    {
+                        <li><strong>@output.Label</strong> <span class="text-muted">@DescribeFolders(output)</span></li>
+                    }
+                    @if (_outputs.Count > MaxListedOutputs)
+                    {
+                        <li class="text-muted">and @(_outputs.Count - MaxListedOutputs) more</li>
+                    }
+                </ul>
+            </ToolCard>
+
+            @for (var groupIndex = 0; groupIndex < _groups.Count; groupIndex++)
+            {
+                var group = _groups[groupIndex];
+                <ToolCard @key="group" Title="@($"Group {groupIndex + 1}")"
+                          Description="@(groupIndex == 0 ? "Every variant becomes its own set." : "Every variant is combined with every variant of the other groups.")">
+                    <div class="set-group-bar">
+                        <label class="small">
+                            <input type="checkbox" checked="@group.IncludeOriginal" @onchange="e => { group.IncludeOriginal = e.Value is true; OnMappingChanged(); }" />
+                            Also use the original (without replacements of this group)
+                        </label>
+                        @if (_groups.Count > 1)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => { _groups.Remove(group); OnMappingChanged(); }">Remove group</button>
+                        }
+                    </div>
+
+                    @foreach (var variant in group.Variants)
+                    {
+                        <section class="set-variant" @key="variant">
+                            <div class="set-variant-header">
+                                <input class="form-control form-control-sm" aria-label="Variant name" value="@variant.Name"
+                                       @onchange="e => { variant.Name = e.Value?.ToString() ?? string.Empty; OnMappingChanged(); }" />
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => DuplicateVariant(group, variant)">Duplicate</button>
+                                @if (group.Variants.Count > 1)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => { group.Variants.Remove(variant); OnMappingChanged(); }">Remove</button>
+                                }
+                            </div>
+
+                            <h3 class="set-heading">Materials</h3>
+                            <div class="set-row set-row-head text-muted small" aria-hidden="true">
+                                <span>In your items</span><span>Replace with</span><span>Physics</span>
+                            </div>
+                            @foreach (var material in _content.Materials.Values)
+                            {
+                                var replacement = variant.Materials.GetValueOrDefault(material.Link) ?? new MaterialReplacement();
+                                <div class="set-row" @key="material.Link">
+                                    <span class="set-source" title="@material.Link">
+                                        @material.Link
+                                        <span class="text-muted small">@string.Join(", ", material.Physics.Order()), @Count(material.ItemCount, "item")</span>
+                                    </span>
+                                    <input class="form-control form-control-sm" list="game-materials" placeholder="unchanged" value="@replacement.Link"
+                                           aria-label="@($"Replace {material.Link} with")"
+                                           @onchange="e => ChangeMaterial(variant, material.Link, r => r.Link = e.Value?.ToString()?.Trim() ?? string.Empty)" />
+                                    <select class="form-select form-select-sm" aria-label="@($"Physics of {material.Link}")"
+                                            value="@replacement.PhysicsValue"
+                                            @onchange="e => ChangeMaterial(variant, material.Link, r => r.TrySetPhysicsValue(e.Value?.ToString()))">
+                                        <option value="@nameof(PhysicsMode.Auto)">@DescribeAutoPhysics(replacement)</option>
+                                        @if (replacement.Link.Length > 0)
+                                        {
+                                            <option value="@nameof(PhysicsMode.Keep)">Keep current</option>
+                                        }
+                                        @foreach (var surface in Catalog.Surfaces)
+                                        {
+                                            <option value="@surface.ToString()">@surface</option>
+                                        }
+                                    </select>
+                                </div>
+                            }
+
+                            @if (_content.Surfaces.Count > 0)
+                            {
+                                <h3 class="set-heading">Separate collision shapes</h3>
+                                @foreach (var (surface, itemCount) in _content.Surfaces.Values)
+                                {
+                                    <div class="set-row set-row-surface" @key="surface">
+                                        <span class="set-source">@surface <span class="text-muted small">@Count(itemCount, "item")</span></span>
+                                        <select class="form-select form-select-sm" aria-label="@($"Replace collision {surface} with")"
+                                                value="@(variant.Surfaces.TryGetValue(surface, out var target) ? target.ToString() : "")"
+                                                @onchange="e => ChangeSurface(variant, surface, e.Value?.ToString())">
+                                            <option value="">Follow the materials</option>
+                                            @foreach (var option in Catalog.Surfaces)
+                                            {
+                                                <option value="@option.ToString()">@option</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                            }
+
+                            @if (UnusedMaterials(variant).ToArray() is var unusedMaterials && UnusedSurfaces(variant).ToArray() is var unusedSurfaces
+                                && unusedMaterials.Length + unusedSurfaces.Length > 0)
+                            {
+                                <details class="set-unused">
+                                    <summary class="small text-muted">@Count(unusedMaterials.Length + unusedSurfaces.Length, "more replacement") for materials that are not in this item set</summary>
+                                    @foreach (var (link, replacement) in unusedMaterials)
+                                    {
+                                        <div class="set-row set-row-name" @key="link">
+                                            <span class="set-source">@link</span>
+                                            <span class="bi bi-arrow-right" aria-hidden="true"></span>
+                                            <span class="set-source">@(replacement.Link.Length > 0 ? replacement.Link : "same material") <span class="text-muted small">@replacement.PhysicsValue physics</span></span>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" aria-label="@($"Remove the replacement of {link}")"
+                                                    @onclick="() => { variant.Materials.Remove(link); OnMappingChanged(); }">×</button>
+                                        </div>
+                                    }
+                                    @foreach (var (from, to) in unusedSurfaces)
+                                    {
+                                        <div class="set-row set-row-name" @key="from">
+                                            <span class="set-source">@from <span class="text-muted small">Separate collision shapes</span></span>
+                                            <span class="bi bi-arrow-right" aria-hidden="true"></span>
+                                            <span class="set-source">@to</span>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" aria-label="@($"Remove the replacement of collision {from}")"
+                                                    @onclick="() => { variant.Surfaces.Remove(from); OnMappingChanged(); }">×</button>
+                                        </div>
+                                    }
+                                </details>
+                            }
+
+                            <h3 class="set-heading">Folder and item names</h3>
+                            @foreach (var name in variant.Names)
+                            {
+                                <div class="set-row set-row-name" @key="name">
+                                    <input class="form-control form-control-sm" placeholder="Dirt" aria-label="Name part to replace" value="@name.From"
+                                           @onchange="e => { name.From = e.Value?.ToString() ?? string.Empty; OnMappingChanged(); }" />
+                                    <span class="bi bi-arrow-right" aria-hidden="true"></span>
+                                    <input class="form-control form-control-sm" placeholder="Grass" aria-label="New name part" value="@name.To"
+                                           @onchange="e => { name.To = e.Value?.ToString() ?? string.Empty; OnMappingChanged(); }" />
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" aria-label="Remove name mapping"
+                                            @onclick="() => { variant.Names.Remove(name); OnMappingChanged(); }">×</button>
+                                </div>
+                            }
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => variant.Names.Add(new())">+ Add name</button>
+                        </section>
+                    }
+                    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => AddVariant(group)">+ Add variant</button>
+                </ToolCard>
+            }
+            <button type="button" class="btn btn-sm btn-outline-primary mb-3" @onclick="AddGroup">+ Add group (combine with all variants above)</button>
+        }
+
+        <datalist id="game-materials">
+            @foreach (var material in Catalog.Materials)
+            {
+                <option value="@material.Link">@material.Physics</option>
+            }
+        </datalist>
+    </Main>
+
+    <HelpContent>
+        <h3>Input and output</h3>
+        <p>Zip the folder with your items and load it. All sets are exported in one zip with the same folder structure. Files that are no items or blocks are copied, only their folders are renamed.</p>
+        <h3>Materials</h3>
+        <p>The list shows every material link found in the set. Fill in the ones you want to replace. Items with their own textures keep them.</p>
+        <ul>
+            <li><p>Texture coordinates stay the same if both materials use them. The new texture can still look larger, smaller or shifted.</p></li>
+            <li><p>Some materials (most <strong>Custom...</strong> materials, Grass, cliffs and terrain) take their texture from the position in the map and need different texture coordinates. The mesh is adapted, so the shadows stay correct.</p></li>
+            <li><p>If you replace such a material with a road or platform, new texture coordinates are created. The direction of the texture can differ from what you expect.</p></li>
+            <li><p>Calculate the shadows of the map again after placing the new items.</p></li>
+        </ul>
+        <h3>Physics</h3>
+        <ul>
+            <li><p><strong>Auto</strong>: the item drives like the new material. Materials without collision stay without collision.</p></li>
+            <li><p><strong>Keep current</strong>: only the look changes.</p></li>
+            <li><p>Or select a surface. This also works without replacing the material.</p></li>
+        </ul>
+        <h3>Separate collision shapes</h3>
+        <p>Most items use the mesh as collision, their physics comes from the material. Moving items and some others have separate collision shapes. These follow the materials: if Dirt materials become Grass, the Dirt collision becomes Grass too. If two materials with the same physics get different new physics this is unclear, the shape is kept and you get a warning. Select a surface to decide it yourself.</p>
+        <h3>Folder and item names</h3>
+        <p>Replaces parts of folder names, file names and the names inside the items. Upper and lower case matter. Icons are not changed.</p>
+        <h3>Variants and groups</h3>
+        <p>Every variant creates one set. Groups are combined with each other: Dirt and Grass in group 1 and Ice and Road in group 2 give 4 sets. Tick <strong>Also use the original</strong> if the set without the replacements of a group should be created too.</p>
+        <h3>Configuration</h3>
+        <p><strong>Save configuration</strong> stores all groups, variants, materials, physics and names in a .json file, but no items. You can load it for any other item set. Materials the set doesn't have are skipped and listed below the materials, they stay in the configuration when you save it again. This way one configuration can grow for all your sets.</p>
+    </HelpContent>
+</ToolPageLayout>
+
+@code {
+    private const string ToolName = "Item Set Material Replacer";
+    private const int MaxListedOutputs = 20;
+
+    [SessionStored] private ItemSetFileService ItemSetFileService = default!;
+    [SessionStored] private IReadOnlyList<ExportableItem>? _exportItems;
+    [SessionStored] private ItemSetContent? _content;
+    [SessionStored] private List<ItemSetVariantGroup> _groups = default!;
+
+    private IReadOnlyList<ItemSetOutput> _outputs = [];
+    private List<ValidationIssue> _issues = [];
+    private string? _loadError;
+
+    private int _configurationInput;
+    private string? _configurationMessage;
+    private bool _configurationFailed;
+
+    private string? _progress;
+    private int _progressMax;
+    private ToolProgress? _progressBar;
+    private bool _cancel;
+    private bool _disposed;
+
+    private int ItemCount => ItemSetFileService.ZipFiles.Count(f => f.IsItem);
+
+    private string ExecutionTarget => _content is null
+        ? "Load an item set"
+        : $"{Count(_outputs.Count, "set")} × {Count(ItemCount, "item")} = {Count(_outputs.Count * ItemCount, "file")}";
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        // the storage creates an empty instance on the first visit, only a scanned one counts
+        if (!ItemSetFileService.HasFile)
+            _content = null;
+        if (_groups.Count == 0)
+            _groups.Add(new ItemSetVariantGroup { Variants = { new ItemSetVariant { Name = "Variant 1" } } });
+        ItemSetFileService.FileChanged += OnFileChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        // not in OnInitializedAsync, there are no assets to fetch while prerendering
+        try
+        {
+            await Catalog.LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            _loadError = ex.Message;
+            ToolMessageService.AddException(ex, source: ToolName);
+        }
+        if (_content is not null)
+            UpdateOutputs();
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _cancel = true;
+        ItemSetFileService.FileChanged -= OnFileChanged;
+    }
+
+    private void OnFileChanged()
+    {
+        _exportItems = null;
+        _configurationMessage = null;
+        _content = null;
+        _outputs = [];
+        _issues = [];
+        _cancel = true;
+        InvokeAsync(ItemSetFileService.HasFile ? ScanAsync : () => { StateHasChanged(); return Task.CompletedTask; });
+    }
+
+    private async Task ScanAsync()
+    {
+        try
+        {
+            await Catalog.LoadAsync();
+            var files = ItemSetFileService.ZipFiles;
+            var content = new ItemSetContent();
+            var completed = await RunAsync("Reading items", files.Where(f => f.IsItem).ToArray(), file => ItemSetProcessor.Read(file, Catalog, content));
+            if (_disposed || !ReferenceEquals(files, ItemSetFileService.ZipFiles))
+                return;
+            if (!completed)
+            {
+                ItemSetFileService.Clear();
+                return;
+            }
+
+            _content = content;
+            if (content.Failed.Count > 0)
+                ToolMessageService.AddWarning($"{Count(content.Failed.Count, "item")} can't be read and will be missing in the output.", ToolName,
+                    technicalDetails: string.Join('\n', content.Failed));
+            if (content.WithoutMaterials.Count > 0)
+                ToolMessageService.AddInfo($"{Count(content.WithoutMaterials.Count, "item")} without a replaceable material.", ToolName,
+                    technicalDetails: string.Join('\n', content.WithoutMaterials));
+            UpdateOutputs();
+        }
+        catch (Exception ex)
+        {
+            ToolMessageService.AddException(ex, source: ToolName);
+        }
+        StateHasChanged();
+    }
+
+    /// <summary>Runs the action for all entries and keeps the page responsive. Returns false if it was cancelled.</summary>
+    private async Task<bool> RunAsync<T>(string title, IReadOnlyList<T> entries, Action<T> action)
+    {
+        _cancel = false;
+        _progress = title;
+        _progressMax = entries.Count;
+        try
+        {
+            var done = 0;
+            var sinceRender = Stopwatch.StartNew();
+            StateHasChanged();
+            await Task.Delay(1);
+            foreach (var entry in entries)
+            {
+                if (_cancel)
+                    return false;
+                action(entry);
+                done++;
+                if (sinceRender.ElapsedMilliseconds < 100)
+                    continue;
+                _progressBar?.Report(done);
+                await Task.Delay(1);
+                sinceRender.Restart();
+            }
+            return !_cancel;
+        }
+        finally
+        {
+            _progress = null;
+        }
+    }
+
+    private void OnMappingChanged()
+    {
+        _exportItems = null;
+        UpdateOutputs();
+    }
+
+    private void UpdateOutputs()
+    {
+        var issues = new List<ValidationIssue>();
+        var combinations = _groups.Aggregate(1L, (count, g) => count * (g.Variants.Count + (g.IncludeOriginal ? 1 : 0)));
+        if (combinations > MaxOutputs)
+        {
+            _outputs = [];
+            issues.Add(new(ValidationSeverity.Error, $"{combinations} sets are too many, the limit is {MaxOutputs}."));
+        }
+        else
+        {
+            _outputs = ItemSetOutput.CreateAll(_groups, ItemSetFileService.ZipFiles, issues);
+        }
+
+        var unknown = _groups.SelectMany(g => g.Variants).SelectMany(v => v.Materials.Values)
+            .Select(m => m.Link).Where(l => l.Length > 0 && Catalog.Find(l) is null).Distinct().ToArray();
+        if (unknown.Length > 0)
+            issues.Add(new(ValidationSeverity.Warning, $"Not in the list of game materials, check the spelling: {string.Join(", ", unknown)}"));
+        _issues = issues;
+    }
+
+    private const int MaxOutputs = 200;
+
+    private void AddVariant(ItemSetVariantGroup group)
+    {
+        group.Variants.Add(new ItemSetVariant { Name = NextVariantName() });
+        OnMappingChanged();
+    }
+
+    private void DuplicateVariant(ItemSetVariantGroup group, ItemSetVariant variant)
+    {
+        group.Variants.Insert(group.Variants.IndexOf(variant) + 1, variant.Copy(NextVariantName()));
+        OnMappingChanged();
+    }
+
+    private void AddGroup()
+    {
+        _groups.Add(new ItemSetVariantGroup { IncludeOriginal = true, Variants = { new ItemSetVariant { Name = NextVariantName() } } });
+        OnMappingChanged();
+    }
+
+    private string NextVariantName()
+    {
+        var names = _groups.SelectMany(g => g.Variants).Select(v => v.Name).ToHashSet();
+        var number = 1;
+        while (names.Contains($"Variant {number}"))
+            number++;
+        return $"Variant {number}";
+    }
+
+    private void ChangeMaterial(ItemSetVariant variant, string link, Action<MaterialReplacement> change)
+    {
+        if (!variant.Materials.TryGetValue(link, out var replacement))
+            variant.Materials[link] = replacement = new MaterialReplacement();
+        change(replacement);
+        if (replacement.IsEmpty)
+            variant.Materials.Remove(link);
+        OnMappingChanged();
+    }
+
+    private void ChangeSurface(ItemSetVariant variant, CPlugSurface.MaterialId surface, string? value)
+    {
+        if (Enum.TryParse<CPlugSurface.MaterialId>(value, out var target))
+            variant.Surfaces[surface] = target;
+        else
+            variant.Surfaces.Remove(surface);
+        OnMappingChanged();
+    }
+
+    private IEnumerable<KeyValuePair<string, MaterialReplacement>> UnusedMaterials(ItemSetVariant variant) =>
+        variant.Materials.Where(m => _content?.Materials.ContainsKey(m.Key) == false).OrderBy(m => m.Key);
+
+    private IEnumerable<KeyValuePair<CPlugSurface.MaterialId, CPlugSurface.MaterialId>> UnusedSurfaces(ItemSetVariant variant) =>
+        variant.Surfaces.Where(s => _content?.Surfaces.ContainsKey(s.Key.ToString()) == false).OrderBy(s => s.Key.ToString());
+
+    private async Task SaveConfigurationAsync()
+    {
+        try
+        {
+            var name = ItemSetFileService.HasFile ? Path.GetFileNameWithoutExtension(ItemSetFileService.FileName) : "ItemSet";
+            using var streamRef = new DotNetStreamReference(new MemoryStream(ItemSetConfiguration.Save(_groups)));
+            await JS.InvokeVoidAsync("downloadFileFromStream", $"{name}_Replacements.json", streamRef);
+            _configurationMessage = null;
+        }
+        catch (Exception ex)
+        {
+            ToolMessageService.AddException(ex, source: ToolName);
+        }
+    }
+
+    private async Task LoadConfigurationAsync(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            // links are compared by their full path, which needs the material list
+            await Catalog.LoadAsync();
+            using var stream = new MemoryStream();
+            using (var browserStream = e.File.OpenReadStream(MaxConfigurationSize))
+                await browserStream.CopyToAsync(stream);
+            var groups = ItemSetConfiguration.Load(stream.ToArray(), Catalog);
+            _groups.Clear();
+            _groups.AddRange(groups);
+            _configurationFailed = false;
+            _configurationMessage = $"Loaded {e.File.Name}. {DescribeMatches()}";
+            if (_content is not null)
+                OnMappingChanged();
+        }
+        catch (Exception ex)
+        {
+            _configurationFailed = true;
+            _configurationMessage = $"Could not load {e.File.Name}: {ex.Message}";
+            ToolMessageService.AddException(ex, source: ToolName);
+        }
+        _configurationInput++;
+    }
+
+    private const long MaxConfigurationSize = 5 * 1024 * 1024;
+
+    private string DescribeMatches()
+    {
+        if (_content is null)
+            return "It is used as soon as you load an item set.";
+        var links = _groups.SelectMany(g => g.Variants).SelectMany(v => v.Materials.Keys).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        return $"{links.Count(_content.Materials.ContainsKey)} of {Count(links.Length, "replaced material")} are in this item set.";
+    }
+
+    private string DescribeAutoPhysics(MaterialReplacement replacement)
+    {
+        if (replacement.Link.Length == 0)
+            return "Unchanged";
+        return Catalog.Find(replacement.Link)?.Physics is { } physics ? $"Auto ({physics})" : "Auto (keep current)";
+    }
+
+    /// <summary>The top folders of a set, e.g. "GrassSet/".</summary>
+    private string DescribeFolders(ItemSetOutput output)
+    {
+        var depth = output.Folder.Length == 0 ? 1 : 2;
+        var roots = ItemSetFileService.ZipFiles.Where(f => f.IsItem).Select(f => output.MapPath(f).Split('/'))
+            .Select(p => string.Join('/', p.Take(depth)) + (p.Length > depth ? "/" : "")).Distinct().ToArray();
+        return string.Join(", ", roots.Take(3)) + (roots.Length > 3 ? $" and {roots.Length - 3} more" : "");
+    }
+
+    private static string Count(int count, string noun) => $"{count} {noun}{(count == 1 ? "" : "s")}";
+
+    private bool CanExecuteTool() => _content is not null && _outputs.Count > 0 && _progress is null;
+
+    private async Task<ExecuteActionResult> ExecuteToolAsync()
+    {
+        _exportItems = null;
+        var files = ItemSetFileService.ZipFiles;
+        var outputs = _outputs;
+        var jobs = outputs.SelectMany(output => files.Select(file => (output, file))).ToArray();
+        var failed = new List<string>();
+        var warnings = new List<string>();
+        var itemCount = 0;
+
+        using var zipStream = new MemoryStream();
+        using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var completed = await RunAsync("Creating files", jobs, job =>
+            {
+                var path = job.output.MapPath(job.file);
+                var bytes = job.file.Bytes;
+                if (job.file.IsItem)
+                {
+                    var itemWarnings = new List<string>();
+                    try
+                    {
+                        bytes = ItemSetProcessor.Convert(job.file, job.output, Catalog, itemWarnings);
+                    }
+                    catch (Exception ex)
+                    {
+                        failed.Add($"{path}: {ex.Message}");
+                        return;
+                    }
+                    warnings.AddRange(itemWarnings.Distinct().Select(w => $"{path}: {w}"));
+                    itemCount++;
+                }
+                // sets can share other files like a readme
+                if (!written.Add(path))
+                    return;
+                using var entry = archive.CreateEntry(path, CompressionLevel.Fastest).Open();
+                entry.Write(bytes);
+            });
+            if (!completed)
+                return new ExecuteActionResult(ExecuteActionResultStatus.Warning, "Cancelled, nothing was exported.");
+        }
+        if (itemCount == 0)
+            return new ExecuteActionResult(ExecuteActionResultStatus.Failure, "None of the items could be converted.", string.Join('\n', failed));
+
+        var zipName = Path.GetFileNameWithoutExtension(ItemSetFileService.FileName);
+        var zipBytes = zipStream.ToArray();
+        _exportItems = [new ExportableItem
+        {
+            FileName = outputs.Count == 1 ? $"{outputs[0].MapName(zipName)}_{outputs[0].Label}.zip" : $"{zipName}_Sets.zip",
+            GetBytes = () => zipBytes,
+        }];
+        StateHasChanged();
+
+        var message = $"Created {Count(outputs.Count, "set")} with {Count(itemCount, "item")}.";
+        if (failed.Count > 0)
+            message += $" {Count(failed.Count, "item")} failed.";
+        if (warnings.Count > 0)
+            message += $" {Count(warnings.Count, "warning")}, see the details in the output.";
+        return new ExecuteActionResult(
+            failed.Count + warnings.Count > 0 ? ExecuteActionResultStatus.Warning : ExecuteActionResultStatus.Success,
+            message, failed.Count + warnings.Count > 0 ? string.Join('\n', failed.Concat(warnings)) : null);
+    }
+}

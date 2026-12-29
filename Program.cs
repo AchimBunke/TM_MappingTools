@@ -43,6 +43,7 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddSingleton<ClipFileService>();
     services.AddSingleton<MapFileService>();
     services.AddSingleton<ItemFileService>();
+    services.AddSingleton<ItemSetFileService>();
 
     services.AddSingleton<ToolMessageService>();
     services.AddSingleton<ILoggerProvider, ToolMessageLoggerProvider>();
@@ -52,4 +53,5 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
 
     services.AddScoped<SessionStorage>();
     services.AddScoped<VanillaItemCatalog>();
+    services.AddScoped<GameMaterialCatalog>();
 }

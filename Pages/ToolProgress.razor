@@ -1,0 +1,20 @@
+@* Own component, so an update doesn't render the whole page. *@
+<div class="tool-progress">
+    <progress max="@Max" value="@_value" aria-label="@Title"></progress>
+    <span class="small text-muted">@Title @_value / @Max</span>
+    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="OnCancel">Cancel</button>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public int Max { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private int _value;
+
+    public void Report(int value)
+    {
+        _value = value;
+        StateHasChanged();
+    }
+}

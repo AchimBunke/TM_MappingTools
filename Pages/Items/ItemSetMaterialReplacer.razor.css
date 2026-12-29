@@ -1,0 +1,89 @@
+.set-group-bar,
+.set-variant-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.set-configuration {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* the file input itself is hidden */
+.set-configuration ::deep input:focus-visible + label {
+    outline: 2px solid var(--tm-accent);
+    outline-offset: 2px;
+}
+
+.set-unused summary {
+    margin: 0.5rem 0;
+    cursor: pointer;
+}
+
+.set-group-bar {
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.set-outputs {
+    margin: 0;
+    padding-left: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.set-variant {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--tm-border);
+    border-radius: var(--tm-radius-sm);
+    background: var(--tm-surface-soft);
+}
+
+.set-variant-header .form-control {
+    max-width: 18rem;
+    font-weight: 600;
+}
+
+.set-heading {
+    margin: 0.9rem 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.set-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 11rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.set-row-surface {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+}
+
+.set-row-name {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+}
+
+.set-source {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+}
+
+.set-source .small {
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .set-row:not(.set-row-name) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .set-row-head {
+        display: none;
+    }
+}
